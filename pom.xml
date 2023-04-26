@@ -168,6 +168,15 @@
 
     </dependencies>
 
+	<repositories>
+		<repository> 
+			<id>maven-public</id>
+			<url>http://10.69.10.13:8081/repository/maven-public/</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>     
+		</repository>
+	</repositories>
 
     <build>
         <plugins>
