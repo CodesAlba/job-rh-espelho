@@ -170,6 +170,21 @@ public  class AlbanetFactoryStep  {
 				.skip(DataIntegrityViolationException.class)
                 .build();
     }
+    
+    @Bean
+	public Step enviarEmailExclusaoStep(
+			@Qualifier("usuarioAlbanetReader") ItemReader<? extends UsuarioAlbanet> usuarioAlbanetReader,
+			@Qualifier("emailExclusaoProcessor") ItemProcessor<UsuarioAlbanet, UsuarioAlbanet> emailExclusaoProcessor,
+			@Qualifier("envioEmailItemWriter") ItemWriter<UsuarioAlbanet> envioEmailItemWriter ) {
+            return stepBuilderFactory
+            	.get("enviarEmailExclusaoStep")
+                .<UsuarioAlbanet, UsuarioAlbanet>chunk(1)
+                .reader(usuarioAlbanetReader)
+                .processor(emailExclusaoProcessor)
+                .writer(envioEmailItemWriter)
+                .build();
+    }
+    
 
 
 }

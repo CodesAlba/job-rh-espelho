@@ -25,6 +25,7 @@ import br.gov.ba.alba.processor.AlbanetProcessor;
 import br.gov.ba.alba.processor.AtualizacaoUsuarioAlbanetProcessor;
 import br.gov.ba.alba.processor.CatracaAtualizarPessoaProcessor;
 import br.gov.ba.alba.processor.CatracaCredencialPessoaProcessor;
+import br.gov.ba.alba.processor.EmailExclusaoProcessor;
 import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
@@ -162,11 +163,18 @@ public class BatchConfiguration {
 	public NopaperCargoGetProcessor nopaperCargoGetProcessor() {	
 		return new NopaperCargoGetProcessor(); 
 	}
+	
 	@Qualifier("nopaperGrupoGetProcessor")
 	@Bean
 	public NopaperGrupoGetProcessor nopaperGrupoGetProcessor() {		
 	    return new NopaperGrupoGetProcessor(); 
-	}		
+	}
+	
+	@Qualifier("emailExclusaoProcessor")
+	@Bean
+	public EmailExclusaoProcessor emailExclusaoProcessor() {		
+	    return new EmailExclusaoProcessor(); 
+	}
     
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
@@ -178,7 +186,9 @@ public class BatchConfiguration {
 			@Qualifier("atualizacaoUsuarioAlbanetStep") Step atualizacaoUsuarioAlbanetStep,	// Leitura: usuariosRhItemReader;  Grava: tabela aut_usuario
 			
 			@Qualifier("usuarioAlbanetStep") Step usuarioAlbanetStep,	// Leitura: ServidorServiceRH;  Grava: tabela aut_usuario
-			@Qualifier("enviarEmailProvisorioStep") Step enviarEmailProvisorioStep,	// Leitura: ServidorServiceRH;  Update senha: tabela aut_usuario - envia email
+			
+			@Qualifier("enviarEmailExclusaoStep") Step enviarEmailExclusaoStep,	// Leitura: aut_usuario; - envia email
+			
 			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep, 		// Leitura: ServidorServiceRH;  Grava: tabela aut_foto
 			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep,		// Leitura: ServidorServiceRH;  Grava: tabela grupo de acesso do controle de acesso
 			@Qualifier("catracaPessoaStep") Step catracaPessoaStep,		// Leitura: ServidorServiceRH;  Grava: atualiza PessoaCatraca (nome do usuario e situação catraca)
@@ -197,6 +207,7 @@ public class BatchConfiguration {
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
             .listener(listener)     
+            
           
             .start(servicoRhStep) 
             	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
