@@ -19,7 +19,7 @@ import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 
 
 @Service
-public class SenhaService {
+public class EmailService {
 
 	@Autowired
 	private AlbaPasswordEnconder passwordEncoder;
@@ -74,6 +74,13 @@ public class SenhaService {
 		String url = "";			
 		mailer.enviarEmailNovaSenha(usuarioAlbanet, url);		
 	}
+	
+	
+	public 	void	enviarEmailExonerado(UsuarioAlbanet usuarioAlbanet, HttpServletRequest request) {
+		String url = "";			
+		mailer.enviarEmailParaExclusao(usuarioAlbanet, url);		
+	}
+
 	
 	
 

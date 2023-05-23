@@ -13,7 +13,7 @@ import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
-import br.gov.ba.alba.dto.NopaperUsuarioDTO;
+import br.gov.ba.alba.service.ItemWriterEmailUsuarioAlbanetService;
 import br.gov.ba.alba.service.ItemWriterFotoWriterService;
 import br.gov.ba.alba.service.ItemWriterGrupoAcessoUsuarioWriterService;
 import br.gov.ba.alba.service.ItemWriterLotacaoService;
@@ -75,6 +75,12 @@ public class SincronizacaoWriter {
 	@Bean
 	public ItemWriter<Usuario> writerJpaAcessoGrupoUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 		return new ItemWriterGrupoAcessoUsuarioWriterService();
+	}
+	
+	@Qualifier("envioEmailItemWriter")
+	@Bean
+	public ItemWriter<UsuarioAlbanet> writerJpaEmailUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
+		return new ItemWriterEmailUsuarioAlbanetService();
 	}
 
 
