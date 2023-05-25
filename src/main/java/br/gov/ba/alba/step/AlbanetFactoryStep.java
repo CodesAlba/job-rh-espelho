@@ -5,7 +5,6 @@ import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 
 import org.hibernate.exception.SQLGrammarException;
-import org.hibernate.exception.internal.SQLStateConversionDelegate;
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
 import org.springframework.batch.item.ItemProcessor;
@@ -19,6 +18,7 @@ import org.springframework.dao.DeadlockLoserDataAccessException;
 import org.springframework.stereotype.Component;
 
 import br.gov.ba.al.albamodel.Usuario;
+import br.gov.ba.al.albamodel.producao.EmailTemporaria;
 import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
@@ -174,11 +174,11 @@ public  class AlbanetFactoryStep  {
     @Bean
 	public Step enviarEmailExclusaoStep(
 			@Qualifier("usuarioAlbanetReader") ItemReader<? extends UsuarioAlbanet> usuarioAlbanetReader,
-			@Qualifier("emailExclusaoProcessor") ItemProcessor<UsuarioAlbanet, UsuarioAlbanet> emailExclusaoProcessor,
-			@Qualifier("envioEmailItemWriter") ItemWriter<UsuarioAlbanet> envioEmailItemWriter ) {
+			@Qualifier("emailExclusaoProcessor") ItemProcessor<UsuarioAlbanet, EmailTemporaria> emailExclusaoProcessor,
+			@Qualifier("envioEmailItemWriter") ItemWriter<EmailTemporaria> envioEmailItemWriter ) {
             return stepBuilderFactory
             	.get("enviarEmailExclusaoStep")
-                .<UsuarioAlbanet, UsuarioAlbanet>chunk(1)
+                .<UsuarioAlbanet, EmailTemporaria>chunk(1)
                 .reader(usuarioAlbanetReader)
                 .processor(emailExclusaoProcessor)
                 .writer(envioEmailItemWriter)

@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
 import br.gov.ba.al.albamodel.Usuario;
+import br.gov.ba.al.albamodel.producao.EmailTemporaria;
 import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
@@ -79,7 +80,7 @@ public class SincronizacaoWriter {
 	
 	@Qualifier("envioEmailItemWriter")
 	@Bean
-	public ItemWriter<UsuarioAlbanet> writerJpaEmailUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
+	public ItemWriter<EmailTemporaria> writerJpaEmailUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 		return new ItemWriterEmailUsuarioAlbanetService();
 	}
 
