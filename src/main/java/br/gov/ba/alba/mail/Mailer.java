@@ -50,6 +50,8 @@ public class Mailer {
 		
 		if (emailNovo.isEmpty()) {
 			emailEnvio = usuarioAlbanet.getEmail().toLowerCase();
+		}else {
+			emailEnvio = emailNovo.toString();
 		}
 
 		try {									

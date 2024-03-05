@@ -195,6 +195,7 @@ public class BatchConfiguration {
 			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
 			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava: PerfilUsuario Paperless (não testado)
 			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper	
+			@Qualifier("nopaperCargoGetProcessor") Step nopaperCargoGetProcessor, 			
 			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep,	//carregar tabela UNIDADE_NOPAPER			
 			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, 			//  Grava: método post JSON	Nopaper			
 			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep,	    //carregar tabela GRUPO_NOPAPER
@@ -203,26 +204,29 @@ public class BatchConfiguration {
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
             .listener(listener)      
+            
+	         .start(nopeperCargoStep)    
+             .next(nopeperCarregarTabelaUnidadeStep)
           
-		        .start(servicoRhStep) 
-		         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-		            .from(decider(readRHService)).on("STOPPED").end()            	
-		        	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             	
-		        	
-		         .next(enviarEmailExclusaoStep)            	  
-		         .next(usuarioAlbanetStep)
-		         .next(fotoUsuarioStep)
-		         .next(acessoUsuarioStep)           
-		         .next(catracaPessoaStep)
-		         .next(catracaCredencialPessoaStep)           
-		         .next(paperlessDepartamentoStep)
-		         .next(paperlessUsuarioStep)            
-		         .next(paperlessUsuarioPerfilStep) 
-		         .next(nopeperCargoStep)     
-		 	     .next(nopeperGrupoStep) 
-		         .next(nopeperUsuarioStep) 
+//		        .start(servicoRhStep) 
+//		         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+//		            .from(decider(readRHService)).on("STOPPED").end()            	
+//		        	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             	
+//		        	
+//		         .next(enviarEmailExclusaoStep)            	  
+//		         .next(usuarioAlbanetStep)
+//		         .next(fotoUsuarioStep)
+//		         .next(acessoUsuarioStep)           
+//		         .next(catracaPessoaStep)
+//		         .next(catracaCredencialPessoaStep)           
+//		         .next(paperlessDepartamentoStep)
+//		         .next(paperlessUsuarioStep)            
+//		         .next(paperlessUsuarioPerfilStep) 
+//		         .next(nopeperCargoStep)     
+//		 	     .next(nopeperGrupoStep) 
+//		         .next(nopeperUsuarioStep) 
                    
-            .end()  
+//            .end()  
             .build();
     }	
  

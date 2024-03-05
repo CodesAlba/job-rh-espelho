@@ -28,12 +28,12 @@ public class NopaperParserService {
 		
 		ItemsCargo item = new ItemsCargo();
 		
-		item.setCreatedAt(LocalDateTime.now().toString());
-		item.setDescription(nopaperCargoDTO.getDescription());
+//		item.setCreatedAt(LocalDateTime.now().toString());
+//		item.setDescription(nopaperCargoDTO.getDescription());
 //		item.setExternalId(nopaperCargoDTO.getExternalId());
 		item.setName(nopaperCargoDTO.getName());
 //		item.setOrder(nopaperCargoDTO.getOrder());
-		item.setTypeId(nopaperCargoDTO.getTypeId());
+//		item.setTypeId(nopaperCargoDTO.getTypeId());
 		item.setTypeName(nopaperCargoDTO.getTypeName());
 		items.add(item);
 		
@@ -46,12 +46,12 @@ public class NopaperParserService {
 	
 		ItemsCargo item = new ItemsCargo();
 		
-		item.setCreatedAt(LocalDateTime.now().toString());
-		item.setDescription(nopaperCargoDTO.getDescription());
+//		item.setCreatedAt(LocalDateTime.now().toString());
+//		item.setDescription(nopaperCargoDTO.getDescription());
 //		item.setExternalId(nopaperCargoDTO.getExternalId());
 		item.setName(nopaperCargoDTO.getName());
 //		item.setOrder(nopaperCargoDTO.getOrder());
-		item.setTypeId(nopaperCargoDTO.getTypeId());
+//		item.setTypeId(nopaperCargoDTO.getTypeId());
 		item.setTypeName(nopaperCargoDTO.getTypeName());
 		
 		return item;		

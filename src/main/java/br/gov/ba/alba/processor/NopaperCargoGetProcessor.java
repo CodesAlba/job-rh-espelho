@@ -10,6 +10,7 @@ import br.gov.ba.al.albamodel.UnidadeNopaper;
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
 import br.gov.ba.alba.dto.ItemsCargo;
 import br.gov.ba.alba.repository.UnidadeNopaperRepository;
+import br.gov.ba.alba.repository.UnidadeUsuarioRepository;
 import br.gov.ba.alba.service.NopaperRestService;
 
 public class NopaperCargoGetProcessor implements ItemProcessor<UnidadeUsuario, List<UnidadeNopaper>> {
@@ -17,8 +18,9 @@ public class NopaperCargoGetProcessor implements ItemProcessor<UnidadeUsuario, L
 	@Autowired
 	private NopaperRestService writeNopaperService;
 	
+	
 	@Autowired
-	private UnidadeNopaperRepository unidadeNopaperRepository;
+	private UnidadeUsuarioRepository unidadeUsuarioRepository;
 	
 	@Override
 	public List<UnidadeNopaper> process(UnidadeUsuario item) throws Exception {
@@ -27,21 +29,23 @@ public class NopaperCargoGetProcessor implements ItemProcessor<UnidadeUsuario, L
 		
 		if (item.getCodigo().contentEquals("1")) {	
 			List<ItemsCargo>  cargos = writeNopaperService.getCargoNopaper();	
-			for (ItemsCargo items : cargos) {		
-//				if (items.getExternalId() != null) {						
-					UnidadeNopaper unidade = new UnidadeNopaper();						
-//					unidade = unidadeNopaperRepository.findByExternalId(items.getExternalId());
-					if (unidade == null) {
-//						unidade.setCodigoUnidade(Long.parseLong(items.getExternalId()));
-//						unidade.setExternalId(items.getExternalId());
-//						unidade.setIdNopaper(items.getId());
+			
+			for (ItemsCargo items : cargos) {	
+				
+				System.out.println("===================UNIDADE == > " + items.getName()+ " == " + items.getId() + " == " + items.getTypeName());
+				
+				UnidadeNopaper unidade = new UnidadeNopaper();					
+				UnidadeUsuario unidadeUsuario = unidadeUsuarioRepository.buscarUnidadeUsuarioPorNome(items.getName().toString());
+				
+						unidade.setCodigoUnidade(Long.parseLong(unidadeUsuario.getCodigo()));
+						unidade.setExternalId(unidadeUsuario.getCodigo());						
+						unidade.setIdNopaper(items.getId());
 						unidade.setNomeNopaper(items.getName());
-//						unidade.setTypeIdNopaper(items.getTypeId());	
+						unidade.setTypeIdNopaper(items.getId());						
 						listaUnidades.add(unidade);								
-					}
-				}
-			}			
-//		}		
+			}
+		}
+	
 		return listaUnidades;
 	}
 	

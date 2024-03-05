@@ -62,7 +62,7 @@ public class UsuarioAlbanetService {
 		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
 		userAlbanet.setRefeitorio("N");
 		
-		String email = tratarEmail(servidorSincronizacaoRh.getEmail().toLowerCase());
+		String email = tratarEmail(servidorSincronizacaoRh.getEmail());
 		userAlbanet.setEmail(email.toLowerCase());	
 		
 		userAlbanet.setSincronizacao(true);
@@ -85,7 +85,7 @@ public class UsuarioAlbanetService {
 			userAlbanet.setDataDemissao(LocalDate.now());
 		}
 		
-		String email = tratarEmail(servidorSincronizacaoRh.getEmail().toLowerCase());
+		String email = tratarEmail(servidorSincronizacaoRh.getEmail());
 		userAlbanet.setEmail(email.toLowerCase());	
 		
 		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
