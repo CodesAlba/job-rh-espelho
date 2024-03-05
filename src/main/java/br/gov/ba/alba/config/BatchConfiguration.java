@@ -195,7 +195,6 @@ public class BatchConfiguration {
 			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
 			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava: PerfilUsuario Paperless (não testado)
 			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper	
-			@Qualifier("nopaperCargoGetProcessor") Step nopaperCargoGetProcessor, 			
 			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep,	//carregar tabela UNIDADE_NOPAPER			
 			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, 			//  Grava: método post JSON	Nopaper			
 			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep,	    //carregar tabela GRUPO_NOPAPER
@@ -205,8 +204,12 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener)      
             
-	         .start(nopeperCargoStep)    
-             .next(nopeperCarregarTabelaUnidadeStep)
+
+
+
+     	      .start(nopeperCarregarTabelaUnidadeStep) 
+     	    
+  //          .next(nopeperCarregarTabelaGrupoStep)
           
 //		        .start(servicoRhStep) 
 //		         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   

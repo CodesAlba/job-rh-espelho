@@ -231,7 +231,7 @@ public class NopaperRestService  implements ControlWrite {
     public List<ItemsCargo> getCargoNopaper() {		
 		NopaperResquestCargo nopaperRequestCargo = new NopaperResquestCargo();	
 		
-        String url = BASE_NOPAPER+"/positions";        
+        String url = BASE_NOPAPER+"/positions?Page=2";        
 		
 		HttpEntity requestEnty = new HttpEntity<>(httpHeadersService.retornaHeaders());
 		

@@ -23,6 +23,7 @@ public class UnidadeUsuarioRepositoryImpl implements UnidadeUsuarioRepositoryQue
 				sql.append(" select unidade from UnidadeUsuario unidade   where unidade.nome = :nome  ");    
 				UnidadeUsuario unidadeUsuario  = manager.createQuery(sql.toString(), UnidadeUsuario.class)
 							.setParameter("nome", nome)
+							.setMaxResults(1)
 							.getSingleResult();
     
 				return unidadeUsuario;

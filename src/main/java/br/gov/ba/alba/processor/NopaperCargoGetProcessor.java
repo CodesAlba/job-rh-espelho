@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import br.gov.ba.al.albamodel.UnidadeNopaper;
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
 import br.gov.ba.alba.dto.ItemsCargo;
-import br.gov.ba.alba.repository.UnidadeNopaperRepository;
 import br.gov.ba.alba.repository.UnidadeUsuarioRepository;
 import br.gov.ba.alba.service.NopaperRestService;
 
@@ -32,17 +31,21 @@ public class NopaperCargoGetProcessor implements ItemProcessor<UnidadeUsuario, L
 			
 			for (ItemsCargo items : cargos) {	
 				
-				System.out.println("===================UNIDADE == > " + items.getName()+ " == " + items.getId() + " == " + items.getTypeName());
+
 				
-				UnidadeNopaper unidade = new UnidadeNopaper();					
+				UnidadeNopaper unidade = new UnidadeNopaper();	
+				
 				UnidadeUsuario unidadeUsuario = unidadeUsuarioRepository.buscarUnidadeUsuarioPorNome(items.getName().toString());
-				
-						unidade.setCodigoUnidade(Long.parseLong(unidadeUsuario.getCodigo()));
-						unidade.setExternalId(unidadeUsuario.getCodigo());						
-						unidade.setIdNopaper(items.getId());
-						unidade.setNomeNopaper(items.getName());
-						unidade.setTypeIdNopaper(items.getId());						
-						listaUnidades.add(unidade);								
+
+				if (unidadeUsuario != null ) {
+					System.out.println("===================UNIDADE == > " + unidadeUsuario.getNome()+ " == " + unidadeUsuario.getCodigo() );
+					unidade.setCodigoUnidade(Long.parseLong(unidadeUsuario.getCodigo()));
+					unidade.setExternalId(unidadeUsuario.getCodigo());						
+					unidade.setIdNopaper(items.getId());
+					unidade.setNomeNopaper(items.getName());
+					unidade.setTypeIdNopaper(items.getId());						
+					listaUnidades.add(unidade);		
+				}						
 			}
 		}
 	
