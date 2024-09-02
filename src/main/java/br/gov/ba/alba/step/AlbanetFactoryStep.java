@@ -17,10 +17,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DeadlockLoserDataAccessException;
 import org.springframework.stereotype.Component;
 
+import br.gov.ba.al.albamodel.Setor;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.EmailTemporaria;
 import br.gov.ba.al.albamodel.producao.Foto;
-import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.dto.LotacaoDTO;
@@ -54,17 +54,37 @@ public  class AlbanetFactoryStep  {
                 .build();
     }    
 
+//    @Bean
+//	public Step lotacaoStep(
+//			@Qualifier("lotacaoDTOItemReader") ItemReader<? extends LotacaoDTO> lotacaoDTOItemReader,
+//			@Qualifier("lotacaoProcessor") ItemProcessor<LotacaoDTO, Lotacao> lotacaoProcessor,
+//			@Qualifier("lotacaoItemWriter") ItemWriter<Lotacao> writer) {    	
+//            return stepBuilderFactory
+//            	.get("lotacaoStep")
+//                .<LotacaoDTO, Lotacao>chunk(1)
+//                .reader(lotacaoDTOItemReader)
+//                .processor(lotacaoProcessor)
+//                .writer(writer)
+//				.faultTolerant()
+//				.skipLimit(5000)
+//				.skip(DeadlockLoserDataAccessException.class)
+//				.skip(SQLIntegrityConstraintViolationException .class)
+//				.skip(DataIntegrityViolationException.class)
+//                .build();
+//    }
+    
+    
     @Bean
-	public Step lotacaoStep(
+	public Step setorStep(
 			@Qualifier("lotacaoDTOItemReader") ItemReader<? extends LotacaoDTO> lotacaoDTOItemReader,
-			@Qualifier("lotacaoProcessor") ItemProcessor<LotacaoDTO, Lotacao> lotacaoProcessor,
-			@Qualifier("lotacaoItemWriter") ItemWriter<Lotacao> writer) {    	
+			@Qualifier("setorProcessor") ItemProcessor<LotacaoDTO, Setor> setorProcessor,
+			@Qualifier("setorItemWriter") ItemWriter<Setor> setorItemWriter) {    	
             return stepBuilderFactory
-            	.get("lotacaoStep")
-                .<LotacaoDTO, Lotacao>chunk(1)
+            	.get("setorStep")
+                .<LotacaoDTO, Setor>chunk(1)
                 .reader(lotacaoDTOItemReader)
-                .processor(lotacaoProcessor)
-                .writer(writer)
+                .processor(setorProcessor)
+                .writer(setorItemWriter)
 				.faultTolerant()
 				.skipLimit(5000)
 				.skip(DeadlockLoserDataAccessException.class)

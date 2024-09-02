@@ -8,17 +8,17 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
+import br.gov.ba.al.albamodel.Setor;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.EmailTemporaria;
 import br.gov.ba.al.albamodel.producao.Foto;
-import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.service.ItemWriterEmailUsuarioAlbanetService;
 import br.gov.ba.alba.service.ItemWriterFotoWriterService;
 import br.gov.ba.alba.service.ItemWriterGrupoAcessoUsuarioWriterService;
-import br.gov.ba.alba.service.ItemWriterLotacaoService;
 import br.gov.ba.alba.service.ItemWriterServidorSincronizacaoRhService;
+import br.gov.ba.alba.service.ItemWriterSetorService;
 import br.gov.ba.alba.service.ItemWriterUsuarioAlbanetService;
 import br.gov.ba.alba.service.ItemWriterUsuarioNopaperService;
 
@@ -33,7 +33,7 @@ public class SincronizacaoWriter {
 	ItemWriterServidorSincronizacaoRhService servidorSincronizacaoRhWriterService;
 	
 	@Autowired
-	ItemWriterLotacaoService lotacaoWriterService;
+	ItemWriterSetorService lotacaoWriterService;
 	
 	@Autowired
 	ItemWriterUsuarioAlbanetService usuarioAlbanetWriterService;
@@ -54,10 +54,10 @@ public class SincronizacaoWriter {
 		return new ItemWriterServidorSincronizacaoRhService();
 	}
 	
-	@Qualifier("lotacaoItemWriter")
+	@Qualifier("setorItemWriter")
 	@Bean
-	public ItemWriter<Lotacao> writerJpaLotacao(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new ItemWriterLotacaoService();
+	public ItemWriter<Setor> writerJpaLotacao(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
+		return new ItemWriterSetorService();
 	}
 	
 	@Qualifier("usuarioAlbanetItemWriter")
