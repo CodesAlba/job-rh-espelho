@@ -21,7 +21,7 @@ import br.gov.ba.alba.repository.LotacaoRepository;
 import br.gov.ba.alba.repositorypaperless.DepartamentoUsuarioRepository;
 import br.gov.ba.alba.repositorypaperless.UsuarioProcessoRepository;
 import br.gov.ba.alba.service.PaperlessService;
-import br.gov.ba.alba.service.UsuarioAlbanetService;
+import br.gov.ba.alba.service.UsuarioService;
 
 
 	public class AtualizacaoUsuarioAlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> {

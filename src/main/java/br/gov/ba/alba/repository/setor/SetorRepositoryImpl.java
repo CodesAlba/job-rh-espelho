@@ -1,5 +1,6 @@
 package br.gov.ba.alba.repository.setor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.EntityManager;
@@ -24,6 +25,20 @@ public class SetorRepositoryImpl implements SetorRepositoryQueries{
 				.setParameter("codigo", codigo)
 				.getSingleResult();			
 	}
+	
+	
+	@Override
+	public List<Setor> buscarSetorPorNome(String nome) {
+		List<Setor> setores = new ArrayList<>();
+		
+		setores =  manager.createQuery(
+				"select setor from Setor setor where setor.nome = :nome", Setor.class)
+				.setParameter("nome", nome)
+				.getResultList();	
+		
+		return	setores;
+	}
+	
 	
 	@Override
 	public List<Setor> findAllPorNome() {

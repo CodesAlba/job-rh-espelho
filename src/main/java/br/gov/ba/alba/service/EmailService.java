@@ -31,7 +31,7 @@ public class EmailService {
     public ValidarEmailMail validarEmailMail;
     
     @Autowired
-    private UsuarioAlbanetService usuarioAlbanetService;
+    private UsuarioService usuarioAlbanetService;
     
 	private static final Logger log = LoggerFactory.getLogger(EmailProvisorioProcessor.class);
     

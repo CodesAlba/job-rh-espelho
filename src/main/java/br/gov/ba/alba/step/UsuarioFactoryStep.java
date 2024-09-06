@@ -27,7 +27,7 @@ import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 
 @Component
-public  class AlbanetFactoryStep  {	
+public  class UsuarioFactoryStep  {	
 	 
     @Autowired
     StepBuilderFactory stepBuilderFactory;   
@@ -53,26 +53,7 @@ public  class AlbanetFactoryStep  {
 				.skip(DataIntegrityViolationException.class)
                 .build();
     }    
-
-//    @Bean
-//	public Step lotacaoStep(
-//			@Qualifier("lotacaoDTOItemReader") ItemReader<? extends LotacaoDTO> lotacaoDTOItemReader,
-//			@Qualifier("lotacaoProcessor") ItemProcessor<LotacaoDTO, Lotacao> lotacaoProcessor,
-//			@Qualifier("lotacaoItemWriter") ItemWriter<Lotacao> writer) {    	
-//            return stepBuilderFactory
-//            	.get("lotacaoStep")
-//                .<LotacaoDTO, Lotacao>chunk(1)
-//                .reader(lotacaoDTOItemReader)
-//                .processor(lotacaoProcessor)
-//                .writer(writer)
-//				.faultTolerant()
-//				.skipLimit(5000)
-//				.skip(DeadlockLoserDataAccessException.class)
-//				.skip(SQLIntegrityConstraintViolationException .class)
-//				.skip(DataIntegrityViolationException.class)
-//                .build();
-//    }
-    
+  
     
     @Bean
 	public Step setorStep(
@@ -95,16 +76,16 @@ public  class AlbanetFactoryStep  {
     
     
     @Bean
-	public Step usuarioAlbanetStep(
+	public Step usuarioStep(
 			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
-			@Qualifier("albanetProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> albanetProcessor,
-			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
+			@Qualifier("usuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, Usuario> usuarioProcessor,
+			@Qualifier("usuarioItemWriter") ItemWriter<Usuario> usuarioItemWriter ) {
             return stepBuilderFactory
-            	.get("usuarioAlbanetStep")
-                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(1)
+            	.get("usuarioStep")
+                .<ServidorSincronizacaoRh, Usuario>chunk(1)
                 .reader(sincronizacaoItemReader)
-                .processor(albanetProcessor)
-                .writer(usuarioAlbanetItemWriter)
+                .processor(usuarioProcessor)
+                .writer(usuarioItemWriter)
 				.faultTolerant()
 				.skipLimit(1000)
 				.skip(DeadlockLoserDataAccessException.class)

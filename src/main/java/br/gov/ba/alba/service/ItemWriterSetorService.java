@@ -30,8 +30,8 @@ public class ItemWriterSetorService implements ItemWriter<Setor> {
 				 JpaItemWriter<Setor> writer =  new JpaItemWriterBuilder<Setor>()
 		              .entityManagerFactory(factory)
 		              .build();			 
-				 writer.write(items);	 
-			 }
+				 writer.write(items);	
+			}
 		 }
 	}
 

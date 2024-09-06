@@ -26,28 +26,27 @@ public class SetorProcessor implements ItemProcessor<LotacaoDTO, Setor> {
     	Setor setor = new Setor();    
     	
     	List<Setor> listaSetores = setorRepository.findByCodigoRh(lotacaoDTO.getId());
- 		
-    	if(!listaSetores.isEmpty()) {
-    		System.out.println("===============SETOR================================> " + listaSetores.get(0).getNome() + "+" + listaSetores.get(0).getCodigoRh() + listaSetores.get(0).getCodigo()+ "=" + lotacaoDTO.getId());
-    	}
 	
   		if(listaSetores.isEmpty()) {	
   			Lotacao lotacao = new Lotacao();
   			lotacao.setCodigo(lotacaoDTO.getId().toString());
    			setor.setLotacao(lotacao);
-  			
-  			log.info("-- Setor INCLÍDO -------------------->" +lotacaoDTO.getId()+" = "+lotacaoDTO.getNome()+ " sigla "+ lotacaoDTO.getSigla());
-		 	
+   			
 		 	if (lotacaoDTO.getSigla() == null  ||  lotacaoDTO.getSigla().isEmpty() ) {
 		 		setor.setSigla("NAO INFORMADA RH");
 		 	}else {
 		 		setor.setSigla(lotacaoDTO.getSigla());
-		 	}		 	
+		 	}
+		 	
   			setor.setCodigoRh(lotacaoDTO.getId());
 		 	setor.setNome(lotacaoDTO.getNome());
-  			setor.setStatus("A"); 		
+  			setor.setStatus("A"); 	
+  			
+  			log.info("-- Setor INCLUÍDO -------------------->" + setor.getNome() +" ===== "+setor.getSigla()+ " ===== "+ setor.getCodigoRh());
+  			
+  	  		return setor;
 		}
-  		return setor;	       
+  		return null;
 	 } 
 	 
 

@@ -23,7 +23,7 @@ import br.gov.ba.alba.repository.GrupoNopaperRepository;
 import br.gov.ba.alba.repository.UnidadeNopaperRepository;
 import br.gov.ba.alba.repository.UsuarioRepository;
 import br.gov.ba.alba.service.NopaperRestService;
-import br.gov.ba.alba.service.UsuarioAlbanetService;
+import br.gov.ba.alba.service.UsuarioService;
 
 
 public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincronizacaoRh, NopaperUsuarioDTO> {
@@ -44,7 +44,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	private NopaperRestService nopaperRestService;
 	
 	@Autowired
-	private UsuarioAlbanetService usuarioAlbanetService;
+	private UsuarioService usuarioAlbanetService;
 
 	private static final String LEGAL_TYPE =  "Person";	
 	private static final String STATUS_ENABLED =  "Enabled";	

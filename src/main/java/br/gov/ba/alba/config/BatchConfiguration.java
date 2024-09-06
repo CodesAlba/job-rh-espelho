@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
 
 import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
-import br.gov.ba.alba.processor.AlbanetProcessor;
+import br.gov.ba.alba.processor.UsuarioProcessor;
 import br.gov.ba.alba.processor.AtualizacaoUsuarioAlbanetProcessor;
 import br.gov.ba.alba.processor.CatracaAtualizarPessoaProcessor;
 import br.gov.ba.alba.processor.CatracaCredencialPessoaProcessor;
@@ -82,8 +82,8 @@ public class BatchConfiguration {
 	
 	@Qualifier("albanetProcessor")
 	@Bean
-	public AlbanetProcessor albanetProcessor() {
-	    return new AlbanetProcessor(); 
+	public UsuarioProcessor albanetProcessor() {
+	    return new UsuarioProcessor(); 
 	}
 	
 	@Qualifier("emailProvisorioSProcessor")
@@ -183,8 +183,10 @@ public class BatchConfiguration {
 	public Job job(InicializacaoFinalizacaoListener listener, 
 			@Qualifier("servicoRhStep") Step servicoRhStep,				// Leitura: JSON serviço servidor RH;  Grava: tabela ServidorServiceRH 
 			@Qualifier("setorStep") Step setorStep, 				    // Leitura: JSON serviço lotacao RH;  Grava: tabela Setor 			
-			@Qualifier("atualizacaoUsuarioAlbanetStep") Step atualizacaoUsuarioAlbanetStep,	// Leitura: usuariosRhItemReader;  Grava: tabela aut_usuario			
-			@Qualifier("usuarioAlbanetStep") Step usuarioAlbanetStep,	// Leitura: ServidorServiceRH;  Grava: tabela aut_usuario
+			@Qualifier("atualizacaousuarioStep") Step atualizacaousuarioStep,	// Leitura: usuariosRhItemReader;  Grava: tabela aut_usuario			
+			
+			@Qualifier("usuarioStep") Step usuarioStep,	// Leitura: ServidorServiceRH;  Grava: tabela aut_usuario
+			
 			@Qualifier("enviarEmailProvisorioStep") Step enviarEmailProvisorioStep,	// Leitura: ServidorServiceRH;  Update senha: tabela aut_usuario - envia email			
 			@Qualifier("enviarEmailExclusaoStep") Step enviarEmailExclusaoStep,				
 			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep, 		// Leitura: ServidorServiceRH;  Grava: tabela aut_foto
@@ -209,11 +211,11 @@ public class BatchConfiguration {
 //	            .from(decider(readRHService)).on("STOPPED").end()            	
 //	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep)             	
 	   	  
-	        	.start(setorStep)
+	        	.start(usuarioStep)
 	        	
-//	        	.next(usuarioAlbanetStep)
+//	        	.next(usuarioStep)
 //	        	
-//	         .next(usuarioAlbanetStep)
+//	         .next(usuarioStep)
 //	         .next(acessoUsuarioStep)  
 	         
 //	         .next(catracaPessoaStep)
@@ -239,7 +241,7 @@ public class BatchConfiguration {
 //		        	.from(decider(readRHService)).on("COMPLETED").to(setorStep)             	
 //		        	
 //		         .next(enviarEmailExclusaoStep)            	  
-//		         .next(usuarioAlbanetStep)
+//		         .next(usuarioStep)
 //		         .next(fotoUsuarioStep)
 //		         .next(acessoUsuarioStep)           
 //		         .next(catracaPessoaStep)

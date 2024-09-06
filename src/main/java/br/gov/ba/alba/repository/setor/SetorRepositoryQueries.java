@@ -12,5 +12,7 @@ public interface SetorRepositoryQueries {
 	public List<Setor> findAllPorNome();
 
 	public Long buscarSetorDaRole(Permissao permissao);
+
+	public List<Setor> buscarSetorPorNome(String nome);
 	
 }

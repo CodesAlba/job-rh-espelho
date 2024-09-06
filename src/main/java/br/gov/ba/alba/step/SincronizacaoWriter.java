@@ -19,7 +19,7 @@ import br.gov.ba.alba.service.ItemWriterFotoWriterService;
 import br.gov.ba.alba.service.ItemWriterGrupoAcessoUsuarioWriterService;
 import br.gov.ba.alba.service.ItemWriterServidorSincronizacaoRhService;
 import br.gov.ba.alba.service.ItemWriterSetorService;
-import br.gov.ba.alba.service.ItemWriterUsuarioAlbanetService;
+import br.gov.ba.alba.service.ItemWriterUsuarioService;
 import br.gov.ba.alba.service.ItemWriterUsuarioNopaperService;
 
 
@@ -36,7 +36,7 @@ public class SincronizacaoWriter {
 	ItemWriterSetorService lotacaoWriterService;
 	
 	@Autowired
-	ItemWriterUsuarioAlbanetService usuarioAlbanetWriterService;
+	ItemWriterUsuarioService usuarioAlbanetWriterService;
 	
 	@Autowired
 	ItemWriterGrupoAcessoUsuarioWriterService grupoAcessoUsuarioWriterService;
@@ -60,10 +60,10 @@ public class SincronizacaoWriter {
 		return new ItemWriterSetorService();
 	}
 	
-	@Qualifier("usuarioAlbanetItemWriter")
+	@Qualifier("usuarioItemWriter")
 	@Bean
-	public ItemWriter<UsuarioAlbanet> writerJpaUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new ItemWriterUsuarioAlbanetService();
+	public ItemWriter<Usuario> writerJpaUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
+		return new ItemWriterUsuarioService();
 	}
 	
 	@Qualifier("fotoUsuarioItemWriter")
