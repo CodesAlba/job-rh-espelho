@@ -11,16 +11,14 @@ import org.springframework.stereotype.Component;
 import br.gov.ba.al.albamodel.Setor;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.EmailTemporaria;
-import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
-import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.service.ItemWriterEmailUsuarioAlbanetService;
 import br.gov.ba.alba.service.ItemWriterFotoWriterService;
 import br.gov.ba.alba.service.ItemWriterGrupoAcessoUsuarioWriterService;
 import br.gov.ba.alba.service.ItemWriterServidorSincronizacaoRhService;
 import br.gov.ba.alba.service.ItemWriterSetorService;
-import br.gov.ba.alba.service.ItemWriterUsuarioService;
 import br.gov.ba.alba.service.ItemWriterUsuarioNopaperService;
+import br.gov.ba.alba.service.ItemWriterUsuarioService;
 
 
 @Component
@@ -45,8 +43,7 @@ public class SincronizacaoWriter {
 	ItemWriterFotoWriterService fotoWriterService;
 	
 	@Autowired
-	ItemWriterUsuarioNopaperService usuarioNopaperService;
-	
+	ItemWriterUsuarioNopaperService usuarioNopaperService;	
 	
 	@Qualifier("servidorSincronizacaoRhItemWriter")
 	@Bean
@@ -62,14 +59,8 @@ public class SincronizacaoWriter {
 	
 	@Qualifier("usuarioItemWriter")
 	@Bean
-	public ItemWriter<Usuario> writerJpaUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
+	public ItemWriter<ServidorSincronizacaoRh> writerJpaUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 		return new ItemWriterUsuarioService();
-	}
-	
-	@Qualifier("fotoUsuarioItemWriter")
-	@Bean
-	public ItemWriter<Foto> writerJpaFoto(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new ItemWriterFotoWriterService();
 	}
 	
 	@Qualifier("grupoAcessoUsuarioItemWriter")

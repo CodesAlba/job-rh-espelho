@@ -78,11 +78,11 @@ public  class UsuarioFactoryStep  {
     @Bean
 	public Step usuarioStep(
 			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
-			@Qualifier("usuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, Usuario> usuarioProcessor,
-			@Qualifier("usuarioItemWriter") ItemWriter<Usuario> usuarioItemWriter ) {
+			@Qualifier("usuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, ServidorSincronizacaoRh> usuarioProcessor,
+			@Qualifier("usuarioItemWriter") ItemWriter<ServidorSincronizacaoRh> usuarioItemWriter ) {
             return stepBuilderFactory
             	.get("usuarioStep")
-                .<ServidorSincronizacaoRh, Usuario>chunk(1)
+                .<ServidorSincronizacaoRh, ServidorSincronizacaoRh>chunk(1)
                 .reader(sincronizacaoItemReader)
                 .processor(usuarioProcessor)
                 .writer(usuarioItemWriter)
@@ -91,46 +91,6 @@ public  class UsuarioFactoryStep  {
 				.skip(DeadlockLoserDataAccessException.class)
 				.skip(SQLIntegrityConstraintViolationException .class)
 				.skip(DataIntegrityViolationException.class)
-                .build();
-    }
-    
-    @Bean
-	public Step enviarEmailProvisorioStep(
-			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
-			@Qualifier("emailProvisorioSProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> emailProvisorioSProcessor,
-			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
-            return stepBuilderFactory
-            	.get("enviarEmailProvisorioStep")
-                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(1)
-                .reader(sincronizacaoItemReader)
-                .processor(emailProvisorioSProcessor)
-                .writer(usuarioAlbanetItemWriter)
-				.faultTolerant()
-				.skipLimit(1000)
-				.skip(DeadlockLoserDataAccessException.class)
-				.skip(SQLIntegrityConstraintViolationException .class)
-				.skip(DataIntegrityViolationException.class)
-                .build();
-    }
-    
-    
-    @Bean
-    public Step fotoUsuarioStep(
-			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
-			@Qualifier("fotoProcessor") ItemProcessor<ServidorSincronizacaoRh, Foto> fotoProcessor,
-			@Qualifier("fotoUsuarioItemWriter") ItemWriter<Foto> fotoUsuarioItemWriter) {   	
-            return stepBuilderFactory
-            	.get("fotoUsuarioStep")
-                .<ServidorSincronizacaoRh, Foto>chunk(1)
-                .reader(sincronizacaoItemReader)
-                .processor(fotoProcessor)
-                .writer(fotoUsuarioItemWriter)
-				.faultTolerant()
-				.skipLimit(1000)
-				.skip(DeadlockLoserDataAccessException.class)
-				.skip(SQLIntegrityConstraintViolationException .class)
-				.skip(DataIntegrityViolationException.class)
-				.skip(SQLGrammarException.class)
                 .build();
     }
     
@@ -152,26 +112,7 @@ public  class UsuarioFactoryStep  {
 				.skip(DataIntegrityViolationException.class)
                 .build();
     }
-    
-    @Bean
-	public Step atualizacaoUsuarioAlbanetStep(
-			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuariosRhItemReader,
-			@Qualifier("atualizacaoUsuarioAlbanetProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> atualizacaoUsuarioAlbanetProcessor,
-			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
-            return stepBuilderFactory
-            	.get("atualizacaoUsuarioAlbanetStep")
-                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(100)
-                .reader(usuariosRhItemReader)
-                .processor(atualizacaoUsuarioAlbanetProcessor)
-                .writer(usuarioAlbanetItemWriter)
-				.faultTolerant()
-				.skipLimit(1000)
-				.skip(DeadlockLoserDataAccessException.class)
-				.skip(SQLIntegrityConstraintViolationException .class)
-				.skip(DataIntegrityViolationException.class)
-                .build();
-    }
-    
+
     @Bean
 	public Step enviarEmailExclusaoStep(
 			@Qualifier("usuarioAlbanetReader") ItemReader<? extends UsuarioAlbanet> usuarioAlbanetReader,

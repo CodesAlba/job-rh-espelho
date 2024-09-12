@@ -26,7 +26,7 @@ public class ItemWriterSetorService implements ItemWriter<Setor> {
 	@Transactional(transactionManager = "transactionManager")
 	public void write(List<? extends Setor> items) throws Exception {		
 		 for(Setor o : items)    {		   
-			 if (o.getCodigo() != null ) {
+			 if (o.getNome() != null ) {
 				 JpaItemWriter<Setor> writer =  new JpaItemWriterBuilder<Setor>()
 		              .entityManagerFactory(factory)
 		              .build();			 

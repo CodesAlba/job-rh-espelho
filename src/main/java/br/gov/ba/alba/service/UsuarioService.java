@@ -17,78 +17,51 @@ import org.springframework.stereotype.Service;
 import br.gov.ba.al.albamodel.Pessoa;
 import br.gov.ba.al.albamodel.PessoaContato;
 import br.gov.ba.al.albamodel.PessoaFisica;
+import br.gov.ba.al.albamodel.Setor;
 import br.gov.ba.al.albamodel.TipoContato;
 import br.gov.ba.al.albamodel.TipoPessoa;
+import br.gov.ba.al.albamodel.Unidade;
 import br.gov.ba.al.albamodel.Usuario;
-import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
-import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.processor.UsuarioProcessor;
-import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
-import br.gov.ba.alba.repository.LotacaoRepository;
-import br.gov.ba.alba.repositorypaperless.TipoPessoaRepository;
+import br.gov.ba.alba.repository.SetorRepository;
+import br.gov.ba.alba.repository.UnidadeRepository;
+import br.gov.ba.alba.repository.UsuarioRepository;
 
 @Service
 public class UsuarioService {
 	
-	public static String  LOTACAO_NAO_IDENTIFICADA   = "CP";
-	static final Long REDA_REG_ESP_DE_DIREITO_ADMINISTRAT  = 1024l;
+	public static String  LOTACAO_NAO_IDENTIFICADA   = "CP LOTAÇÃO NÃO IDENTIFICADA";
+	
+	public static String REG_ESP_DE_DIREITO_ADMINISTRAT = "REG ESP DE DIREITO ADMINISTRAT";
+	
+	private static final Logger log = LoggerFactory.getLogger(UsuarioService.class);	
 	
 	@Autowired
 	@Qualifier("entityManagerFactory") 
 	private EntityManagerFactory factory;	
 	
-	private final Long tipoContatoEmail = 2L;
-	
-	private static final Logger log = LoggerFactory.getLogger(UsuarioProcessor.class);
-	
-	
-	
-	public Usuario setarDadosDoUsuario(ServidorSincronizacaoRh servidorSincronizacaoRh) {	
-		
-		Pessoa pessoa = setarDadosPessoa();
-		
-		PessoaFisica pessoaFisica = setarDadosPessoaFisica(pessoa, servidorSincronizacaoRh);
-		
-		PessoaContato pessoaContato = setarDadosPessoaContato(pessoa, servidorSincronizacaoRh);
-		
-		Usuario usuario = setarDadosUsuario(pessoaFisica, servidorSincronizacaoRh);
+	@Autowired
+	private UnidadeRepository unidadeRepository;
 
-		return usuario;
-		
-//        log.info("-- UsuarioProcessor -- ALBANET INCLUIR ------------------>" + servidorSincronizacaoRh.getCodigo() );
-//		
-//		UsuarioAlbanet userAlbanet = new UsuarioAlbanet(); 		
-//		Lotacao  lotacao = verificarLotacaoDoUsuario(servidorSincronizacaoRh);
-//		userAlbanet.setLotacao(lotacao);
-//		
-//		if (userAlbanet.getDataAdmissao() == null)	{		
-//			userAlbanet.setDataAdmissao(LocalDate.now());
-//		}
-//		
-//		if ((userAlbanet.getDataDemissao() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
-//			userAlbanet.setDataDemissao(LocalDate.now());
-//		}
-//		
-//		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
-//		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());
-//		userAlbanet.setNome(servidorSincronizacaoRh.getNome());
-//		userAlbanet.setStatus(servidorSincronizacaoRh.getStatus());
-//		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
-//		userAlbanet.setRefeitorio("N");		
-//		
-//		if (servidorSincronizacaoRh.getEmail() == null ) {
-//			userAlbanet.setEmail(gerarEmail().toLowerCase());			
-//		} else {
-//			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());			
-//		}
-//		
-//		userAlbanet.setSincronizacao(true);
-//
-//		return null;		
+	@Autowired
+	private SetorRepository setorRepository;
+	
+	@Autowired
+	private UsuarioRepository usuarioRepository;
+	
+
+	
+	
+	public Usuario setarInclusaoDoUsuario(ServidorSincronizacaoRh servidorSincronizacaoRh) {	
+        log.info("-- UsuarioService -- INCLUSÃO ------------------>" + servidorSincronizacaoRh.getCodigo() );		
+		Pessoa pessoa = setarDadosPessoa();		
+		PessoaFisica pessoaFisica = setarDadosPessoaFisica(pessoa, servidorSincronizacaoRh);		
+		Usuario usuario = setarDadosUsuario(pessoaFisica, servidorSincronizacaoRh);		
+		return usuario;				
 	}
 
-
+	
 	public Pessoa  setarDadosPessoa() {		
 		Pessoa pessoa = new Pessoa();		
 		pessoa.setTipoPessoa(TipoPessoa.F);
@@ -106,6 +79,79 @@ public class UsuarioService {
 		return pessoaFisica;
 	}
 		
+
+	public Usuario setarDadosUsuario(PessoaFisica pessoaFisica, ServidorSincronizacaoRh servidorSincronizacaoRh) {
+		Usuario usuario = new Usuario();
+		usuario.setPessoaFisica(pessoaFisica);
+		usuario.setAtivo("A");
+		usuario.setLogin(servidorSincronizacaoRh.getCodigo());
+		usuario.setDataInicio(LocalDate.now());
+		usuario.setSincronizacao(true);
+
+		Unidade unidade = unidadeRepository.buscarUnidadePorNumero(servidorSincronizacaoRh.getUnidade_id());
+		usuario.setUnidade(unidade);
+		
+		Setor setor = obterSetor(servidorSincronizacaoRh);
+		usuario.setSetor(setor);
+		
+		return usuario;
+	}	
+	
+	
+	public Usuario setarDadosDoUsuarioUpdate(Usuario usuario , ServidorSincronizacaoRh servidorSincronizacaoRh) {	
+        log.info("-- UsuarioService -- UPDATE   ------------------>" + servidorSincronizacaoRh.getCodigo() );
+        
+    	Setor setor = obterSetor(servidorSincronizacaoRh);
+		if (setor.getNome().equals(REG_ESP_DE_DIREITO_ADMINISTRAT) ) {
+			Usuario usuarioReda = usuarioRepository.buscarUsuarioPorLogin(servidorSincronizacaoRh.getCodigo().toString());		
+			if (usuarioReda != null) {
+				setor = usuarioReda.getSetor();
+			}				
+		}
+		usuario.setSetor(setor);
+        log.info("-- SETOR           ------------------>" + usuario.getSetor().getNome() + " === " + usuario.getSetor().getCodigoRh());
+				
+		if (usuario.getDataInicio() == null)	{		
+			usuario.setDataInicio(LocalDate.now());
+		}
+		if ((usuario.getDataFim() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
+			usuario.setDataFim(LocalDate.now());
+		}
+		
+		PessoaFisica pessoaFisica = usuario.getPessoaFisica();
+		pessoaFisica.setCpf(servidorSincronizacaoRh.getCpf());
+		pessoaFisica.setNome(servidorSincronizacaoRh.getNome());
+		usuario.setPessoaFisica(pessoaFisica);		
+        log.info("-- NOME USUARIO    ------------------>" + usuario.getPessoaFisica().getNome() );
+		
+		usuario.setAtivo(servidorSincronizacaoRh.getStatus());
+		usuario.setLogin(servidorSincronizacaoRh.getCodigo());
+		
+		Unidade unidade = unidadeRepository.buscarUnidadePorNumero(servidorSincronizacaoRh.getUnidade_id());
+		usuario.setUnidade(unidade);		
+        log.info("-- UNIDADE         ------------------>" + usuario.getUnidade().getNome() );
+
+		return usuario;		
+	}
+	
+
+	
+	public Setor obterSetor(ServidorSincronizacaoRh servidorSincronizacaoRh) {
+
+		Setor setorUsuario = new Setor();
+
+		if ((servidorSincronizacaoRh.getLotacao_id() == null) || (servidorSincronizacaoRh.getLotacao_id().equals(0L))) {
+			List<Setor> setorSemLotacao = setorRepository.buscarSetorPorNome(LOTACAO_NAO_IDENTIFICADA);
+			setorUsuario = setorSemLotacao.get(0);
+		} else {
+			List<Setor> listaSetores = setorRepository.findByCodigoRh(servidorSincronizacaoRh.getLotacao_id());
+			if (!listaSetores.isEmpty()) {
+				setorUsuario = listaSetores.get(0);
+			}
+		}
+		return setorUsuario;
+	}
+	
 	public PessoaContato setarDadosPessoaContato(Pessoa pessoa, ServidorSincronizacaoRh servidorSincronizacaoRh) {		
 		PessoaContato pessoaContato = new PessoaContato();		
 		pessoaContato.setPessoa(pessoa);
@@ -118,80 +164,9 @@ public class UsuarioService {
 		}	
 		return pessoaContato;
 	}
-	
-	public Usuario setarDadosUsuario(PessoaFisica pessoaFisica, ServidorSincronizacaoRh servidorSincronizacaoRh) {
-		Usuario usuario = new Usuario();
-		
-		return usuario;
-	}
-	
-	
-	
-	public UsuarioAlbanet setarDadosDoUsuarioAlbanetUpdate(UsuarioAlbanet userAlbanet , ServidorSincronizacaoRh servidorSincronizacaoRh) {	
-		
-        log.info("-- UsuarioProcessor UPDATE -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
-		
-		Lotacao  lotacao = verificarLotacaoDoUsuario(servidorSincronizacaoRh);
-		userAlbanet.setLotacao(lotacao);
-		
-		if (userAlbanet.getDataAdmissao() == null)	{		
-			userAlbanet.setDataAdmissao(LocalDate.now());
-		}
-		
-		if ((userAlbanet.getDataDemissao() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
-			userAlbanet.setDataDemissao(LocalDate.now());
-		}
-		
-		if (servidorSincronizacaoRh.getEmail() == null ) {
-			userAlbanet.setEmail(gerarEmail().toLowerCase());			
-		} else {
-			if (!userAlbanet.getEmail().toString().contains("@alba.")  &&  !userAlbanet.getEmail().toString().contains("@ALBA.")) {
-				userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());					
-				System.out.println("======= servidor=== " + userAlbanet.getEmail() + " == " + userAlbanet.getNome() + " == " + servidorSincronizacaoRh.getEmail());
-			}		
-		}
-		
-		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
-		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());
-		userAlbanet.setNome(servidorSincronizacaoRh.getNome());
-		userAlbanet.setStatus(servidorSincronizacaoRh.getStatus());
-		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
-		userAlbanet.setRefeitorio("N");
 
-		userAlbanet.setSincronizacao(true);
-
-		return userAlbanet;		
-	}
-	
-	
-	public Lotacao  verificarLotacaoDoUsuario(ServidorSincronizacaoRh servidorSincronizacaoRh) {
-		
-		Lotacao lotacao = new Lotacao();
-		
-		if ( (servidorSincronizacaoRh.getLotacao_id() == null)  ||  (servidorSincronizacaoRh.getLotacao_id().equals(0L) )  ) {
-			Optional<Lotacao> semLotacao = lotacaoRepository.findById(LOTACAO_NAO_IDENTIFICADA);	
-			lotacao = semLotacao.get();
-		} else {	
-			List<Lotacao> listaDTOLotacao = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
-			if (!listaDTOLotacao.isEmpty() ) { 
-				lotacao = listaDTOLotacao.get(0);
-			}
-		}		
-		
-		if (lotacao.equals(REDA_REG_ESP_DE_DIREITO_ADMINISTRAT) ) {
-			UsuarioAlbanet usuarioReda = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
-			if (usuarioReda != null) {
-				lotacao = usuarioReda.getLotacao();
-			}				
-		}
-		
-		return lotacao;
-	}
-	
-	
 	
 	public String    tratarEmail(String email) {
-
 		if (email == null ) {
 			email = gerarEmail();
 		}
@@ -199,18 +174,12 @@ public class UsuarioService {
 	}
 	
 
-    public String gerarEmail() {
-    	
-    	String email = null;
-    	
+    public String gerarEmail() {    	
+    	String email = null;    	
         UUID uuid = UUID.randomUUID();
-
-        String uuidString = uuid.toString();
-        
-		email = uuidString + "@jobrh.ba.gov.br";
-		
-		System.out.println("===== Usuario sem email. Email gerado pelo JOB ====> " + email );
-		
+        String uuidString = uuid.toString();        
+		email = uuidString + "@jobrh.ba.gov.br";		
+		System.out.println("===== Usuario sem email. Email gerado pelo JOB ====> " + email );		
 		return email;
 		
 	}

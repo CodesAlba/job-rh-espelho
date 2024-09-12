@@ -14,9 +14,11 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
+import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.config.AlbaPasswordEnconder;
+import br.gov.ba.alba.dto.EsqueciSenhaDTO;
 import br.gov.ba.alba.repository.UnidadeUsuarioRepository;
 
 @Component
@@ -44,19 +46,19 @@ public class Mailer {
 	
 	
 	@Async
-	public void enviarEmailNovaSenha(UsuarioAlbanet usuarioAlbanet, String url) {
+	public void enviarEmailNovaSenha(EsqueciSenhaDTO esqueciSenhaDTO, Usuario usuario, String url) {
 		
 		String emailEnvio = null;
 		
 		if (emailNovo.isEmpty()) {
-			emailEnvio = usuarioAlbanet.getEmail().toLowerCase();
+			emailEnvio = esqueciSenhaDTO.getEmail().toLowerCase();
 		}
 
 		try {									
 			StringBuilder textoEmail = new StringBuilder();		
 			
 			textoEmail.append("</br>");
-			textoEmail.append("Olá,  "+usuarioAlbanet.getNome()+",</br></br>");	
+			textoEmail.append("Olá,  "+usuario.getPessoaFisica().getNome()+",</br></br>");	
 			
 			textoEmail.append("Seja bem-vindo(a) à Assembleia Legislativa da Bahia (ALBA)! É uma imensa satisfação tê-lo(a) como colaborador(a) e ");
 			textoEmail.append("</br>");	
@@ -76,9 +78,9 @@ public class Mailer {
 			textoEmail.append("intranet: ");	
 			textoEmail.append("</br></br>");
 			
-			textoEmail.append("<b>Login : </b> "+usuarioAlbanet.getCodigo());
+			textoEmail.append("<b>Login : </b> "+usuario.getLogin());
 			textoEmail.append("</br>");	
-			textoEmail.append("<b>Senha Provisória : </b> "+ passwordEncoder.decrypt(usuarioAlbanet.getSenha()));	
+			textoEmail.append("<b>Senha Provisória : </b> "+ passwordEncoder.decrypt(usuario.getSenha()));	
 			textoEmail.append("</br></br>");	
 			
 			textoEmail.append("Para sua segurança, recomendamos que a sua senha provisória seja alterada, através do ");

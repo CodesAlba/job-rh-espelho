@@ -10,12 +10,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import br.gov.ba.al.albamodel.Usuario;
+import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.config.AlbaPasswordEnconder;
 import br.gov.ba.alba.dto.EsqueciSenhaDTO;
 import br.gov.ba.alba.mail.Mailer;
 import br.gov.ba.alba.mail.ValidarEmailMail;
-import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 
 
 @Service
@@ -33,12 +34,12 @@ public class EmailService {
     @Autowired
     private UsuarioService usuarioAlbanetService;
     
-	private static final Logger log = LoggerFactory.getLogger(EmailProvisorioProcessor.class);
+	private static final Logger log = LoggerFactory.getLogger(EmailService.class);
     
 
-	public UsuarioAlbanet salvarNovaSenha(EsqueciSenhaDTO esqueciSenhaDTO, UsuarioAlbanet usuarioAlbanet) {
-		usuarioAlbanet.setSenha(passwordEncoder.encode(gerarNovaSenhaUsuario()));
-		return usuarioAlbanet;
+	public Usuario salvarNovaSenhaProvisoria(EsqueciSenhaDTO esqueciSenhaDTO, Usuario usuario) {
+		usuario.setSenha(passwordEncoder.encode(gerarNovaSenhaUsuario()));
+		return usuario;
 	}
     
 
@@ -53,30 +54,30 @@ public class EmailService {
    }
     
     
-    public void enviarEmailUsuarioNovo(UsuarioAlbanet userAlbanet ) {    	
+    public void enviarEmailUsuarioNovo(ServidorSincronizacaoRh servidorSincronizacaoRh, Usuario usuario ) {    	
 
-		if (   ( ( userAlbanet.getEmail() != null) )  &&  (!userAlbanet.getEmail().toString().isEmpty())  &&  ( userAlbanet.getStatus().equals("A")) ) {
+		if (   ( ( servidorSincronizacaoRh.getEmail() != null) )  &&  (!servidorSincronizacaoRh.getEmail().toString().isEmpty())  &&  ( servidorSincronizacaoRh.getStatus().equals("A")) ) {
 			
-			boolean emailValido = validarEmailMail.isValidEmailAddressRegex(userAlbanet.getEmail().toLowerCase());
+			boolean emailValido = validarEmailMail.isValidEmailAddressRegex(servidorSincronizacaoRh.getEmail().toLowerCase());
 			
 			if (emailValido) {			
-			 	log.debug("-- EmailProvisorioProcessor2 -------------------->" + userAlbanet.getCodigo()+ " - "+  userAlbanet.getEmail().toLowerCase() );
+			 	log.debug("-- EmailProvisorioProcessor2 -------------------->" + servidorSincronizacaoRh.getCodigo()+ " - "+  servidorSincronizacaoRh.getEmail().toLowerCase() );
 				HttpServletRequest request = null;
 				EsqueciSenhaDTO esqueciSenhaDTO = new EsqueciSenhaDTO();
-				esqueciSenhaDTO.setCadastro(userAlbanet.getCodigo().toString());
-				esqueciSenhaDTO.setCpf(userAlbanet.getCpf());				
-				String email = usuarioAlbanetService.tratarEmail(userAlbanet.getEmail().toLowerCase());
+				esqueciSenhaDTO.setCadastro(servidorSincronizacaoRh.getCodigo().toString());
+				esqueciSenhaDTO.setCpf(servidorSincronizacaoRh.getCpf());				
+				String email = usuarioAlbanetService.tratarEmail(servidorSincronizacaoRh.getEmail().toLowerCase());
 				esqueciSenhaDTO.setEmail(email.toLowerCase());				
-				userAlbanet = salvarNovaSenha(esqueciSenhaDTO, userAlbanet);
-				enviarEmail(esqueciSenhaDTO, userAlbanet, request);
+				usuario = salvarNovaSenhaProvisoria(esqueciSenhaDTO, usuario);
+				enviarEmail(esqueciSenhaDTO, usuario, request);
 			}				
 		}
     }
     
 	
-	public void enviarEmail(EsqueciSenhaDTO esqueciSenhaDTO, UsuarioAlbanet usuarioAlbanet, HttpServletRequest request) {
+	public void enviarEmail(EsqueciSenhaDTO esqueciSenhaDTO, Usuario usuario, HttpServletRequest request) {
 		String url = "";			
-		mailer.enviarEmailNovaSenha(usuarioAlbanet, url);		
+		mailer.enviarEmailNovaSenha(esqueciSenhaDTO, usuario, url);		
 	}
 	
 	

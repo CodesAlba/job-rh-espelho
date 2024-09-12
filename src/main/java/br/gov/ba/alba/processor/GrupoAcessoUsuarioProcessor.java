@@ -26,25 +26,22 @@ public class GrupoAcessoUsuarioProcessor implements ItemProcessor<ServidorSincro
 	@Autowired
 	private GrupoRepository grupoRepository;
 	
+	
 	 @Override
 	 public Usuario process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {
 		 
-		Optional<Usuario> usuarioIntranet = usuarioRepository.buscarUsuarioPorLogin(servidorSincronizacaoRh.getCodigo());
+		Usuario usuarioIntranet = usuarioRepository.buscarUsuarioPorLogin(servidorSincronizacaoRh.getCodigo());
 			
-		if (usuarioIntranet.isPresent()) {
-
-			System.out.println("===================USUARIO 1====================" + usuarioIntranet.get().getLogin());
-
-			if (usuarioIntranet.get().getGrupos().isEmpty()) {
-
+		if (usuarioIntranet != null) {
+			if (usuarioIntranet.getGrupos().isEmpty()) {
 				log.info("-- GrupoAcessoUsuarioProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
 				List<Grupo> listaGrupos = grupoRepository.buscarGrupoPorNome();
-				usuarioIntranet.get().setGrupos(listaGrupos);
-				return usuarioIntranet.get();
+				usuarioIntranet.setGrupos(listaGrupos);
+				return usuarioIntranet;
 			}
 		}
 
-		if (!usuarioIntranet.isPresent()) {
+		if (usuarioIntranet == null) {
 			log.error("######## Usuario não encontrado na Intranet ");
 		}
 		return null;

@@ -26,7 +26,6 @@ import br.gov.ba.alba.processor.AtualizacaoUsuarioAlbanetProcessor;
 import br.gov.ba.alba.processor.CatracaAtualizarPessoaProcessor;
 import br.gov.ba.alba.processor.CatracaCredencialPessoaProcessor;
 import br.gov.ba.alba.processor.EmailExclusaoProcessor;
-import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
 import br.gov.ba.alba.processor.NopaperCargoGetProcessor;
@@ -80,22 +79,10 @@ public class BatchConfiguration {
 	    return new SetorProcessor(); 
 	}
 	
-	@Qualifier("albanetProcessor")
+	@Qualifier("usuarioProcessor")
 	@Bean
-	public UsuarioProcessor albanetProcessor() {
+	public UsuarioProcessor usuarioProcessor() {
 	    return new UsuarioProcessor(); 
-	}
-	
-	@Qualifier("emailProvisorioSProcessor")
-	@Bean
-	public EmailProvisorioProcessor emailProvisorioSProcessor() {
-	    return new EmailProvisorioProcessor(); 
-	}
-	
-	@Qualifier("fotoProcessor")
-	@Bean
-	public FotoProcessor fotoProcessor() {		
-	    return new FotoProcessor(); 
 	}
 	
 	@Qualifier("grupoAcessoUsuarioProcessor")
@@ -175,33 +162,26 @@ public class BatchConfiguration {
 	    return new EmailExclusaoProcessor(); 
 	}
 	
-	
-    
-    // tag::jobstep[]
+	   
 	@Qualifier("sincronizacaoRhJob")
     @Bean
 	public Job job(InicializacaoFinalizacaoListener listener, 
-			@Qualifier("servicoRhStep") Step servicoRhStep,				// Leitura: JSON serviço servidor RH;  Grava: tabela ServidorServiceRH 
-			@Qualifier("setorStep") Step setorStep, 				    // Leitura: JSON serviço lotacao RH;  Grava: tabela Setor 			
-			@Qualifier("atualizacaousuarioStep") Step atualizacaousuarioStep,	// Leitura: usuariosRhItemReader;  Grava: tabela aut_usuario			
-			
-			@Qualifier("usuarioStep") Step usuarioStep,	// Leitura: ServidorServiceRH;  Grava: tabela aut_usuario
-			
-			@Qualifier("enviarEmailProvisorioStep") Step enviarEmailProvisorioStep,	// Leitura: ServidorServiceRH;  Update senha: tabela aut_usuario - envia email			
+			@Qualifier("servicoRhStep") Step servicoRhStep,			
+			@Qualifier("setorStep") Step setorStep, 					
+			@Qualifier("usuarioStep") Step usuarioStep,	
 			@Qualifier("enviarEmailExclusaoStep") Step enviarEmailExclusaoStep,				
-			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep, 		// Leitura: ServidorServiceRH;  Grava: tabela aut_foto
-			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep,		// Leitura: ServidorServiceRH;  Grava: tabela grupo de acesso do controle de acesso
-			@Qualifier("catracaPessoaStep") Step catracaPessoaStep,		// Leitura: ServidorServiceRH;  Grava: atualiza PessoaCatraca (nome do usuario e situação catraca)
-			@Qualifier("catracaCredencialPessoaStep") Step catracaCredencialPessoaStep,	// Leitura: ServidorServiceRH;  Grava: tabela CredencialPessoa 
-			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep,		// Leitura: aut_lotacao;  Grava: Departamento Paperless
-			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
-			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava: PerfilUsuario Paperless (não testado)
-			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper	
-			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep,	//carregar tabela UNIDADE_NOPAPER			
-			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, 			//  Grava: método post JSON	Nopaper			
-			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep,	    //carregar tabela GRUPO_NOPAPER
-			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 		//  Grava: método post JSON	Nopaper				
-			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
+			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep,		
+			@Qualifier("catracaPessoaStep") Step catracaPessoaStep,		
+			@Qualifier("catracaCredencialPessoaStep") Step catracaCredencialPessoaStep,	
+			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep,		
+			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				
+			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	
+			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			
+			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep,			
+			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, 					
+			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep,	    
+			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 					
+			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
             .listener(listener)    
@@ -209,50 +189,20 @@ public class BatchConfiguration {
 //	        .start(servicoRhStep) 
 //	         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
 //	            .from(decider(readRHService)).on("STOPPED").end()            	
-//	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep)             	
-	   	  
-	        	.start(usuarioStep)
+//	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
 	        	
-//	        	.next(usuarioStep)
-//	        	
-//	         .next(usuarioStep)
-//	         .next(acessoUsuarioStep)  
-	         
+		        .start(setorStep) 
+	         .next(usuarioStep)
+	         .next(acessoUsuarioStep)  
 //	         .next(catracaPessoaStep)
-//	         .next(catracaCredencialPessoaStep)    
-	         
+//	         .next(catracaCredencialPessoaStep)
 //	         .next(nopeperCargoStep)     
 //	 	     .next(nopeperGrupoStep) 
 //	         .next(nopeperUsuarioStep) 
-//	         
 //	         .next(paperlessDepartamentoStep)
 //	         .next(paperlessUsuarioStep)            
 //	         .next(paperlessUsuarioPerfilStep) 
-//	         
 //	         .next(enviarEmailExclusaoStep)     
-//	         
-//	         .next(fotoUsuarioStep)            
-            
-            
-          
-//		        .start(servicoRhStep) 
-//		         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-//		            .from(decider(readRHService)).on("STOPPED").end()            	
-//		        	.from(decider(readRHService)).on("COMPLETED").to(setorStep)             	
-//		        	
-//		         .next(enviarEmailExclusaoStep)            	  
-//		         .next(usuarioStep)
-//		         .next(fotoUsuarioStep)
-//		         .next(acessoUsuarioStep)           
-//		         .next(catracaPessoaStep)
-//		         .next(catracaCredencialPessoaStep)           
-//		         .next(paperlessDepartamentoStep)
-//		         .next(paperlessUsuarioStep)            
-//		         .next(paperlessUsuarioPerfilStep) 
-//		         .next(nopeperCargoStep)     
-//		 	     .next(nopeperGrupoStep) 
-//		         .next(nopeperUsuarioStep) 
-//                   
 //            .end()  
             .build();
     }	

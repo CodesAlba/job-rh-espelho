@@ -15,7 +15,6 @@ import br.gov.ba.alba.config.AlbaPasswordEnconder;
 import br.gov.ba.alba.dto.EsqueciSenhaDTO;
 import br.gov.ba.alba.mail.Mailer;
 import br.gov.ba.alba.mail.ValidarEmailMail;
-import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 
 
 @Service
@@ -30,7 +29,7 @@ public class SenhaService {
     @Autowired
     public ValidarEmailMail validarEmailMail;
     
-	private static final Logger log = LoggerFactory.getLogger(EmailProvisorioProcessor.class);
+	private static final Logger log = LoggerFactory.getLogger(SenhaService.class);
     
 
 	public UsuarioAlbanet salvarNovaSenha(EsqueciSenhaDTO esqueciSenhaDTO, UsuarioAlbanet usuarioAlbanet) {
@@ -72,7 +71,7 @@ public class SenhaService {
 	
 	public void enviarEmail(EsqueciSenhaDTO esqueciSenhaDTO, UsuarioAlbanet usuarioAlbanet, HttpServletRequest request) {
 		String url = "";			
-		mailer.enviarEmailNovaSenha(usuarioAlbanet, url);		
+//		mailer.enviarEmailNovaSenha(usuarioAlbanet, url);		
 	}
 	
 	
