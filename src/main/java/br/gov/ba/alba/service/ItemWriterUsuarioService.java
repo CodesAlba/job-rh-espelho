@@ -72,9 +72,9 @@ public class ItemWriterUsuarioService implements ItemWriter<ServidorSincronizaca
 
 				 PessoaContato pessoaContato = o.getPessoaContato(); 
 				 pessoaContato.setPessoa(pessoa);
-				 pessoaContatoRepository.save(pessoaContato);
-				 
-			     log.info("-- SAVE -- USUARIO ------------------>" +usuario.getLogin() + " === " + usuario.getPessoaFisica().getCpf() + " === " + pessoaContato.getContato());
+				 pessoaContatoRepository.saveAndFlush(pessoaContato);	
+				 log.info("-- SAVE -- PESSOA CONTATO ----------->" + pessoaContato.getContato() + " == " + pessoaContato.getCodigo() + " == "+ pessoaContato.getTipoContato().getId() + "===" + pessoaContato.getTipoContato().getNome() + " === " + pessoaContato.getTipoContato().  ordinal());
+			     log.info("-- SAVE -- USUARIO ------------------>" + usuario.getLogin() + " === " + usuario.getPessoaFisica().getCpf() + " === " );
 				 
 				 if (o.getArquivoFisico() != null ) {				 
 					 ArquivoFisico  arquivoFisico = o.getArquivoFisico();
@@ -87,7 +87,6 @@ public class ItemWriterUsuarioService implements ItemWriter<ServidorSincronizaca
 					 
 					 usuario.setBytesFoto(conteudoArquivoFisico);
 					 usuarioRepository.save(usuario);
-
 					 log.info("-- SAVE -- FOTO USUARIO ------------->" + arquivoFisico.getNome() + " === " + conteudoArquivoFisico.getCodigoArquivoFisico() );
 				 }
 			 }

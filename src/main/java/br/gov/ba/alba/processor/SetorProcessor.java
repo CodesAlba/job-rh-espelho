@@ -15,6 +15,9 @@ import br.gov.ba.alba.repository.SetorRepository;
 
 public class SetorProcessor implements ItemProcessor<LotacaoDTO, Setor> {
 	
+	public static String GABINETE = "G";
+	public static String ADMINISTRATIVO = "A";
+	
 	private static final Logger log = LoggerFactory.getLogger(SetorProcessor.class);
 	
 	@Autowired
@@ -42,6 +45,12 @@ public class SetorProcessor implements ItemProcessor<LotacaoDTO, Setor> {
 		 	setor.setNome(lotacaoDTO.getNome());
   			setor.setStatus("A"); 	
   			
+  			if (setor.getNome().contains("GAB ")) {
+  				setor.setTipoSetor(GABINETE);
+  			}else {
+  				setor.setTipoSetor(ADMINISTRATIVO);				
+  			}
+  				  			
   			log.info("-- Setor INCLUÍDO -------------------->" + setor.getNome() +" ===== "+setor.getSigla()+ " ===== "+ setor.getCodigoRh());
   			
   	  		return setor;

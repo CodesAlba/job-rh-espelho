@@ -21,12 +21,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
 
 import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
-import br.gov.ba.alba.processor.UsuarioProcessor;
 import br.gov.ba.alba.processor.AtualizacaoUsuarioAlbanetProcessor;
 import br.gov.ba.alba.processor.CatracaAtualizarPessoaProcessor;
 import br.gov.ba.alba.processor.CatracaCredencialPessoaProcessor;
 import br.gov.ba.alba.processor.EmailExclusaoProcessor;
-import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
 import br.gov.ba.alba.processor.NopaperCargoGetProcessor;
 import br.gov.ba.alba.processor.NopaperCargoProcessor;
@@ -38,6 +36,7 @@ import br.gov.ba.alba.processor.PaperlessUsuarioPerfilProcessor;
 import br.gov.ba.alba.processor.PaperlessUsuarioProcessor;
 import br.gov.ba.alba.processor.ServidorRhProcessor;
 import br.gov.ba.alba.processor.SetorProcessor;
+import br.gov.ba.alba.processor.UsuarioProcessor;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 import br.gov.ba.alba.service.ControleSincronizacaoRhService;
 import br.gov.ba.alba.service.ReadRHService;
@@ -186,24 +185,28 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener)    
             
-//	        .start(servicoRhStep) 
-//	         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-//	            .from(decider(readRHService)).on("STOPPED").end()            	
-//	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
-	        	
-		        .start(setorStep) 
-	         .next(usuarioStep)
-	         .next(acessoUsuarioStep)  
-//	         .next(catracaPessoaStep)
-//	         .next(catracaCredencialPessoaStep)
-//	         .next(nopeperCargoStep)     
-//	 	     .next(nopeperGrupoStep) 
-//	         .next(nopeperUsuarioStep) 
-//	         .next(paperlessDepartamentoStep)
-//	         .next(paperlessUsuarioStep)            
-//	         .next(paperlessUsuarioPerfilStep) 
+	        .start(servicoRhStep) 
+	         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+	            .from(decider(readRHService)).on("STOPPED").end()            	
+	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
+ 
+            .next(usuarioStep)
+            .next(acessoUsuarioStep)  
+            
+	         .next(catracaPessoaStep)
+	         .next(catracaCredencialPessoaStep)
+	         
+	         .next(nopeperCargoStep)     
+	 	     .next(nopeperGrupoStep) 
+	         .next(nopeperUsuarioStep) 
+	         
+	         .next(paperlessDepartamentoStep)
+	         .next(paperlessUsuarioStep)            
+	         .next(paperlessUsuarioPerfilStep) 
+	         
 //	         .next(enviarEmailExclusaoStep)     
-//            .end()  
+
+            .end()  
             .build();
     }	
  

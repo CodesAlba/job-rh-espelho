@@ -2,6 +2,7 @@ package br.gov.ba.alba.service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -17,13 +18,14 @@ import org.springframework.stereotype.Service;
 import br.gov.ba.al.albamodel.Pessoa;
 import br.gov.ba.al.albamodel.PessoaContato;
 import br.gov.ba.al.albamodel.PessoaFisica;
+import br.gov.ba.al.albamodel.PublicoMensagem;
 import br.gov.ba.al.albamodel.Setor;
 import br.gov.ba.al.albamodel.TipoContato;
 import br.gov.ba.al.albamodel.TipoPessoa;
 import br.gov.ba.al.albamodel.Unidade;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
-import br.gov.ba.alba.processor.UsuarioProcessor;
+import br.gov.ba.alba.repository.PessoaContatoRepository;
 import br.gov.ba.alba.repository.SetorRepository;
 import br.gov.ba.alba.repository.UnidadeRepository;
 import br.gov.ba.alba.repository.UsuarioRepository;
@@ -49,12 +51,14 @@ public class UsuarioService {
 	
 	@Autowired
 	private UsuarioRepository usuarioRepository;
-	
+		
+	@Autowired
+	private PessoaContatoRepository pessoaContatoRepository;
 
 	
 	
 	public Usuario setarInclusaoDoUsuario(ServidorSincronizacaoRh servidorSincronizacaoRh) {	
-        log.info("-- UsuarioService -- INCLUSÃO ------------------>" + servidorSincronizacaoRh.getCodigo() );		
+        log.info("-- UsuarioService -- INCLUSÃO ------->" + servidorSincronizacaoRh.getCodigo() );	
 		Pessoa pessoa = setarDadosPessoa();		
 		PessoaFisica pessoaFisica = setarDadosPessoaFisica(pessoa, servidorSincronizacaoRh);		
 		Usuario usuario = setarDadosUsuario(pessoaFisica, servidorSincronizacaoRh);		
@@ -99,8 +103,8 @@ public class UsuarioService {
 	
 	
 	public Usuario setarDadosDoUsuarioUpdate(Usuario usuario , ServidorSincronizacaoRh servidorSincronizacaoRh) {	
-        log.info("-- UsuarioService -- UPDATE   ------------------>" + servidorSincronizacaoRh.getCodigo() );
-        
+        log.info("-- UPDATE---------------------------->" + servidorSincronizacaoRh.getCodigo() );
+  		     
     	Setor setor = obterSetor(servidorSincronizacaoRh);
 		if (setor.getNome().equals(REG_ESP_DE_DIREITO_ADMINISTRAT) ) {
 			Usuario usuarioReda = usuarioRepository.buscarUsuarioPorLogin(servidorSincronizacaoRh.getCodigo().toString());		
@@ -122,14 +126,12 @@ public class UsuarioService {
 		pessoaFisica.setCpf(servidorSincronizacaoRh.getCpf());
 		pessoaFisica.setNome(servidorSincronizacaoRh.getNome());
 		usuario.setPessoaFisica(pessoaFisica);		
-        log.info("-- NOME USUARIO    ------------------>" + usuario.getPessoaFisica().getNome() );
 		
 		usuario.setAtivo(servidorSincronizacaoRh.getStatus());
 		usuario.setLogin(servidorSincronizacaoRh.getCodigo());
 		
 		Unidade unidade = unidadeRepository.buscarUnidadePorNumero(servidorSincronizacaoRh.getUnidade_id());
 		usuario.setUnidade(unidade);		
-        log.info("-- UNIDADE         ------------------>" + usuario.getUnidade().getNome() );
 
 		return usuario;		
 	}
@@ -153,9 +155,20 @@ public class UsuarioService {
 	}
 	
 	public PessoaContato setarDadosPessoaContato(Pessoa pessoa, ServidorSincronizacaoRh servidorSincronizacaoRh) {		
-		PessoaContato pessoaContato = new PessoaContato();		
+
+		PessoaContato pessoaContato = new PessoaContato();	
+		
+		if (pessoa.getCodigo() != null) {
+			List<PessoaContato> contatos  =  pessoaContatoRepository.buscarEmailPrincipal(pessoa);	
+			if ( !contatos.isEmpty()) {
+				pessoaContato = contatos.get(0);				
+			}
+		}
+		
+		TipoContato tipoContatoEmail = TipoContato.valueOf("EMAIL");	
+		pessoaContato.setTipoContato(tipoContatoEmail);		
+		
 		pessoaContato.setPessoa(pessoa);
-		pessoaContato.setTipoContato(TipoContato.EMAIL);
 		pessoaContato.setPrincipal(true);
 		if (servidorSincronizacaoRh.getEmail() == null ) {
 			pessoaContato.setContato(gerarEmail().toLowerCase());	

@@ -1,6 +1,8 @@
 package br.gov.ba.alba.processor;
 
 
+import java.util.Optional;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
@@ -32,30 +34,33 @@ public class UsuarioProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 	
 	@Autowired
 	private FotoUsuarioService fotoUsuarioService;
+
 	
 	
 	public ServidorSincronizacaoRh process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {
+		
+		PessoaContato pessoaContato = new PessoaContato(); 
 		
 		Usuario usuario = usuarioRepository.buscarUsuarioPorLogin(servidorSincronizacaoRh.getCodigo());
 
 		if (usuario == null) {
 			usuario = usuarioService.setarInclusaoDoUsuario(servidorSincronizacaoRh);
-
-//			senhaService.enviarEmailUsuarioNovo(servidorSincronizacaoRh, usuario);	
 			
-			if ((servidorSincronizacaoRh.getFoto() != null) && (!servidorSincronizacaoRh.getFoto().isEmpty())) {
-				ArquivoFisico arquivoFisicoFoto = fotoUsuarioService.setarArquivoFisicoFoto(usuario, servidorSincronizacaoRh);
-				servidorSincronizacaoRh.setArquivoFisico(arquivoFisicoFoto);
-				ConteudoArquivoFisico conteudoArquivoFisicoFoto = fotoUsuarioService.setarConteudoArquivoFisicoFoto(servidorSincronizacaoRh);
-				servidorSincronizacaoRh.setConteudoArquivoFisico(conteudoArquivoFisicoFoto);
-			}
-		} else if (usuario.isSincronizacao()) {
-			usuario = usuarioService.setarDadosDoUsuarioUpdate(usuario, servidorSincronizacaoRh);
-		}
+			ArquivoFisico arquivoFisicoFoto = fotoUsuarioService.setarArquivoFisicoFoto(usuario, servidorSincronizacaoRh);
+			servidorSincronizacaoRh.setArquivoFisico(arquivoFisicoFoto);
+				
+			ConteudoArquivoFisico conteudoArquivoFisicoFoto = fotoUsuarioService.setarConteudoArquivoFisicoFoto(servidorSincronizacaoRh);
+			servidorSincronizacaoRh.setConteudoArquivoFisico(conteudoArquivoFisicoFoto);
 
+			senhaService.enviarEmailUsuarioNovo(servidorSincronizacaoRh, usuario);	
+			
+		} else if (usuario.isSincronizacao()) {
+			usuario = usuarioService.setarDadosDoUsuarioUpdate(usuario, servidorSincronizacaoRh);	
+		}
+		
 		servidorSincronizacaoRh.setUsuario(usuario);
 		
-		PessoaContato pessoaContato = usuarioService.setarDadosPessoaContato(usuario.getPessoaFisica().getPessoa(), servidorSincronizacaoRh);
+		pessoaContato = usuarioService.setarDadosPessoaContato(usuario.getPessoaFisica().getPessoa(), servidorSincronizacaoRh);
 		servidorSincronizacaoRh.setPessoaContato(pessoaContato);
 		
 		return servidorSincronizacaoRh;
