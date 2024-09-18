@@ -25,6 +25,7 @@ import br.gov.ba.al.albamodel.TipoPessoa;
 import br.gov.ba.al.albamodel.Unidade;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
+import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.repository.PessoaContatoRepository;
 import br.gov.ba.alba.repository.SetorRepository;
 import br.gov.ba.alba.repository.UnidadeRepository;
@@ -136,7 +137,6 @@ public class UsuarioService {
 		return usuario;		
 	}
 	
-
 	
 	public Setor obterSetor(ServidorSincronizacaoRh servidorSincronizacaoRh) {
 
@@ -177,7 +177,7 @@ public class UsuarioService {
 		}	
 		return pessoaContato;
 	}
-
+	
 	
 	public String    tratarEmail(String email) {
 		if (email == null ) {

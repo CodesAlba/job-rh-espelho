@@ -19,6 +19,8 @@ import br.gov.ba.al.albamodel.PessoaContato;
 import br.gov.ba.al.albamodel.PessoaFisica;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
+import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
+import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.ArquivoFisicoRepository;
 import br.gov.ba.alba.repository.ConteudoArquivoFisicoRepository;
 import br.gov.ba.alba.repository.PessoaContatoRepository;
@@ -53,6 +55,9 @@ public class ItemWriterUsuarioService implements ItemWriter<ServidorSincronizaca
 	@Autowired
 	private ConteudoArquivoFisicoRepository conteudoArquivoFisicoRepository;
 	
+	@Autowired
+	private AlbanetUsuarioRepository albanetUsuarioRepository; 
+	
 	
 	@Override
 	@Transactional(transactionManager = "transactionManager")
@@ -69,6 +74,9 @@ public class ItemWriterUsuarioService implements ItemWriter<ServidorSincronizaca
 				 Usuario usuario = o.getUsuario();
 				 usuario.setPessoaFisica(pessoaFisica);
 				 usuarioRepository.saveAndFlush(usuario);
+				 
+				 UsuarioAlbanet usuarioAlbanet = o.getUsuarioAlbanet();
+				 albanetUsuarioRepository.saveAndFlush(usuarioAlbanet);
 
 				 PessoaContato pessoaContato = o.getPessoaContato(); 
 				 pessoaContato.setPessoa(pessoa);
@@ -87,7 +95,13 @@ public class ItemWriterUsuarioService implements ItemWriter<ServidorSincronizaca
 					 
 					 usuario.setBytesFoto(conteudoArquivoFisico);
 					 usuarioRepository.save(usuario);
-					 log.info("-- SAVE -- FOTO USUARIO ------------->" + arquivoFisico.getNome() + " === " + conteudoArquivoFisico.getCodigoArquivoFisico() );
+					 
+					 pessoaFisica.setCodigoArquivoFisico(arquivoFisico.getCodigo().intValue());
+					 pessoaFisicaRepository.saveAndFlush(pessoaFisica);
+					 log.info("-- SAVE -- FOTO USUARIO ------------->" + arquivoFisico.getNome() + " == CAF_CODIGO == " + conteudoArquivoFisico.getCodigoArquivoFisico() + "== ARF_CODIGO ==" + arquivoFisico.getCodigo());
+					 
+					 
+				 
 				 }
 			 }
 		 }

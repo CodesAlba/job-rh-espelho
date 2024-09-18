@@ -191,18 +191,19 @@ public class BatchConfiguration {
 	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
  
             .next(usuarioStep)
-            .next(acessoUsuarioStep)  
             
-	         .next(catracaPessoaStep)
-	         .next(catracaCredencialPessoaStep)
-	         
-	         .next(nopeperCargoStep)     
-	 	     .next(nopeperGrupoStep) 
-	         .next(nopeperUsuarioStep) 
-	         
-	         .next(paperlessDepartamentoStep)
-	         .next(paperlessUsuarioStep)            
-	         .next(paperlessUsuarioPerfilStep) 
+//            .next(acessoUsuarioStep)  
+//            
+//	         .next(catracaPessoaStep)
+//	         .next(catracaCredencialPessoaStep)
+//	         
+//	         .next(nopeperCargoStep)     
+//	 	     .next(nopeperGrupoStep) 
+//	         .next(nopeperUsuarioStep) 
+//	         
+//	         .next(paperlessDepartamentoStep)
+//	         .next(paperlessUsuarioStep)            
+//	         .next(paperlessUsuarioPerfilStep) 
 	         
 //	         .next(enviarEmailExclusaoStep)     
 
