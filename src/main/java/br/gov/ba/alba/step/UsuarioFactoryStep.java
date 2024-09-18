@@ -31,7 +31,6 @@ public  class UsuarioFactoryStep  {
 	 
     @Autowired
     StepBuilderFactory stepBuilderFactory;   
-    
    
 	
     @Bean
