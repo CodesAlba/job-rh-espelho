@@ -18,11 +18,13 @@ import br.gov.ba.al.albamodel.Pessoa;
 import br.gov.ba.al.albamodel.PessoaContato;
 import br.gov.ba.al.albamodel.PessoaFisica;
 import br.gov.ba.al.albamodel.Usuario;
+import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.ArquivoFisicoRepository;
 import br.gov.ba.alba.repository.ConteudoArquivoFisicoRepository;
+import br.gov.ba.alba.repository.FotoRepository;
 import br.gov.ba.alba.repository.PessoaContatoRepository;
 import br.gov.ba.alba.repository.PessoaFisicaRepository;
 import br.gov.ba.alba.repository.PessoaRepository;
@@ -58,6 +60,9 @@ public class ItemWriterUsuarioService implements ItemWriter<ServidorSincronizaca
 	@Autowired
 	private AlbanetUsuarioRepository albanetUsuarioRepository; 
 	
+	@Autowired
+	private FotoRepository fotoRepository;  
+	
 	
 	@Override
 	@Transactional(transactionManager = "transactionManager")
@@ -81,6 +86,7 @@ public class ItemWriterUsuarioService implements ItemWriter<ServidorSincronizaca
 				 PessoaContato pessoaContato = o.getPessoaContato(); 
 				 pessoaContato.setPessoa(pessoa);
 				 pessoaContatoRepository.saveAndFlush(pessoaContato);	
+				 
 				 log.info("-- SAVE -- PESSOA CONTATO ----------->" + pessoaContato.getContato() + " == " + pessoaContato.getCodigo() + " == "+ pessoaContato.getTipoContato().getId() + "===" + pessoaContato.getTipoContato().getNome() + " === " + pessoaContato.getTipoContato().  ordinal());
 			     log.info("-- SAVE -- USUARIO ------------------>" + usuario.getLogin() + " === " + usuario.getPessoaFisica().getCpf() + " === " );
 				 
@@ -96,12 +102,10 @@ public class ItemWriterUsuarioService implements ItemWriter<ServidorSincronizaca
 					 usuario.setBytesFoto(conteudoArquivoFisico);
 					 usuarioRepository.save(usuario);
 					 
-					 pessoaFisica.setCodigoArquivoFisico(arquivoFisico.getCodigo().intValue());
-					 pessoaFisicaRepository.saveAndFlush(pessoaFisica);
+					 Foto foto = o.getFotoUsuario();
+					 foto.setUsuarioAlbanet(usuarioAlbanet);
+					 fotoRepository.saveAndFlush(foto);
 					 log.info("-- SAVE -- FOTO USUARIO ------------->" + arquivoFisico.getNome() + " == CAF_CODIGO == " + conteudoArquivoFisico.getCodigoArquivoFisico() + "== ARF_CODIGO ==" + arquivoFisico.getCodigo());
-					 
-					 
-				 
 				 }
 			 }
 		 }

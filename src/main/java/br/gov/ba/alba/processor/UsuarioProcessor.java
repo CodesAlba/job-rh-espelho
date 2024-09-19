@@ -10,6 +10,7 @@ import br.gov.ba.al.albamodel.ArquivoFisico;
 import br.gov.ba.al.albamodel.ConteudoArquivoFisico;
 import br.gov.ba.al.albamodel.PessoaContato;
 import br.gov.ba.al.albamodel.Usuario;
+import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
@@ -56,13 +57,17 @@ public class UsuarioProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 			usuario = usuarioService.setarInclusaoDoUsuario(servidorSincronizacaoRh);
 			
 			usuarioAlbanet = usuarioAlbanetService.setarDadosDoUsuarioAlbanet(servidorSincronizacaoRh);
+			servidorSincronizacaoRh.setUsuarioAlbanet(usuarioAlbanet);
 			
 			ArquivoFisico arquivoFisicoFoto = fotoUsuarioService.setarArquivoFisicoFoto(usuario, servidorSincronizacaoRh);
 			servidorSincronizacaoRh.setArquivoFisico(arquivoFisicoFoto);
 				
 			ConteudoArquivoFisico conteudoArquivoFisicoFoto = fotoUsuarioService.setarConteudoArquivoFisicoFoto(servidorSincronizacaoRh);
 			servidorSincronizacaoRh.setConteudoArquivoFisico(conteudoArquivoFisicoFoto);
-
+					
+			 Foto fotoUsuario = fotoUsuarioService.setarFotoAlbanet(servidorSincronizacaoRh);
+			 servidorSincronizacaoRh.setFotoUsuario(fotoUsuario);
+	 
 //			senhaService.enviarEmailUsuarioNovo(servidorSincronizacaoRh, usuario);	
 			
 		} else if (usuario.isSincronizacao()) {

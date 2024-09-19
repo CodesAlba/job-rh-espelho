@@ -185,12 +185,12 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener)    
             
-	        .start(servicoRhStep) 
-	         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-	            .from(decider(readRHService)).on("STOPPED").end()            	
-	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
+//	        .start(servicoRhStep) 
+//	         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+//	            .from(decider(readRHService)).on("STOPPED").end()            	
+//	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
  
-            .next(usuarioStep)
+            .start(usuarioStep)
             
 //            .next(acessoUsuarioStep)  
 //            
@@ -207,7 +207,7 @@ public class BatchConfiguration {
 	         
 //	         .next(enviarEmailExclusaoStep)     
 
-            .end()  
+ //           .end()  
             .build();
     }	
  

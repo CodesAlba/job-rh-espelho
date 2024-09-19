@@ -13,6 +13,7 @@ import br.gov.ba.al.albamodel.ArquivoFisico;
 import br.gov.ba.al.albamodel.ConteudoArquivoFisico;
 import br.gov.ba.al.albamodel.TipoArquivo;
 import br.gov.ba.al.albamodel.Usuario;
+import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.alba.repository.UsuarioRepository;
 
@@ -67,6 +68,15 @@ public class FotoUsuarioService {
 			}
 		}
 		return conteudoArquivoFisico;
+	}
+	
+	public Foto    setarFotoAlbanet(ServidorSincronizacaoRh servidorSincronizacaoRh) {		
+		Foto fotoUsuario = new Foto();		
+		fotoUsuario.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
+		fotoUsuario.setUsuarioAlbanet(servidorSincronizacaoRh.getUsuarioAlbanet());
+		fotoUsuario.setConteudo(servidorSincronizacaoRh.getConteudoArquivoFisico().getConteudo());
+		fotoUsuario.setTipo("W");
+	 	return fotoUsuario;
 	}
 
 }
