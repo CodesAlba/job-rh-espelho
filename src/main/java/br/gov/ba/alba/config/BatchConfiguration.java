@@ -185,29 +185,28 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener)    
             
-//	        .start(servicoRhStep) 
-//	         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-//	            .from(decider(readRHService)).on("STOPPED").end()            	
-//	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
+	        .start(servicoRhStep) 
+	         .next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+	            .from(decider(readRHService)).on("STOPPED").end()            	
+	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
  
-            .start(setorStep)
+             .next(usuarioStep)
+             .next(acessoUsuarioStep)  
             
-//            .next(acessoUsuarioStep)  
-//            
-//	         .next(catracaPessoaStep)
-//	         .next(catracaCredencialPessoaStep)
-//	         
-//	         .next(nopeperCargoStep)     
-//	 	     .next(nopeperGrupoStep) 
-//	         .next(nopeperUsuarioStep) 
-//	         
-//	         .next(paperlessDepartamentoStep)
-//	         .next(paperlessUsuarioStep)            
-//	         .next(paperlessUsuarioPerfilStep) 
+	         .next(catracaPessoaStep)
+	         .next(catracaCredencialPessoaStep)
+	         
+	         .next(nopeperCargoStep)     
+	 	     .next(nopeperGrupoStep) 
+	         .next(nopeperUsuarioStep) 
+	         
+	         .next(paperlessDepartamentoStep)
+	         .next(paperlessUsuarioStep)            
+	         .next(paperlessUsuarioPerfilStep) 
 	         
 //	         .next(enviarEmailExclusaoStep)     
 
- //           .end()  
+            .end()  
             .build();
     }	
  

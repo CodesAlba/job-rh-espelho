@@ -40,12 +40,8 @@ public class ItemWriterSetorService implements ItemWriter<LotacaoDTO> {
 				 Setor setor = o.getSetor();
 				 setorRepository.saveAndFlush(setor);
 				 
-				 System.out.println("======SAVE SETOR==========> " + setor.getNome() + " === " + setor.getSigla());
-				 
 				 Lotacao lotacao = o.getLotacao();
 				 lotacaoRepository.saveAndFlush(lotacao);	
-				 
-				 System.out.println("======SAVE LOTACAO========> " + lotacao.getCodigo() + " === " + lotacao.getNome());
 			}
 		 }
 	}
