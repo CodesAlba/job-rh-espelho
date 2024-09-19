@@ -8,10 +8,10 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
-import br.gov.ba.al.albamodel.Setor;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.EmailTemporaria;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
+import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.service.ItemWriterEmailUsuarioAlbanetService;
 import br.gov.ba.alba.service.ItemWriterFotoWriterService;
 import br.gov.ba.alba.service.ItemWriterGrupoAcessoUsuarioWriterService;
@@ -53,7 +53,7 @@ public class SincronizacaoWriter {
 	
 	@Qualifier("setorItemWriter")
 	@Bean
-	public ItemWriter<Setor> writerJpaLotacao(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
+	public ItemWriter<LotacaoDTO> writerJpaLotacao(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 		return new ItemWriterSetorService();
 	}
 	

@@ -190,7 +190,7 @@ public class BatchConfiguration {
 //	            .from(decider(readRHService)).on("STOPPED").end()            	
 //	        	.from(decider(readRHService)).on("COMPLETED").to(setorStep) 
  
-            .start(usuarioStep)
+            .start(setorStep)
             
 //            .next(acessoUsuarioStep)  
 //            

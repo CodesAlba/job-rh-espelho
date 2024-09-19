@@ -11,49 +11,38 @@ import br.gov.ba.al.albamodel.Setor;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.repository.SetorRepository;
+import br.gov.ba.alba.service.SetorService;
 
 
-public class SetorProcessor implements ItemProcessor<LotacaoDTO, Setor> {
+public class SetorProcessor implements ItemProcessor<LotacaoDTO, LotacaoDTO> {
 	
-	public static String GABINETE = "G";
-	public static String ADMINISTRATIVO = "A";
+
 	
 	private static final Logger log = LoggerFactory.getLogger(SetorProcessor.class);
 	
 	@Autowired
 	private SetorRepository setorRepository;
 	
+	@Autowired
+	private SetorService setorService;
+	
 	 @Override
-	 public Setor process(final LotacaoDTO lotacaoDTO) throws Exception {   
+	 public LotacaoDTO process(final LotacaoDTO lotacaoDTO) throws Exception {   
 	     	    	
-    	Setor setor = new Setor();    
+    	Setor setor = new Setor();       	
+    	Lotacao lotacaoAlbanet = new Lotacao();
     	
     	List<Setor> listaSetores = setorRepository.findByCodigoRh(lotacaoDTO.getId());
 	
-  		if(listaSetores.isEmpty()) {	
-  			Lotacao lotacao = new Lotacao();
-  			lotacao.setCodigo(lotacaoDTO.getId().toString());
-   			setor.setLotacao(lotacao);
-   			
-		 	if (lotacaoDTO.getSigla() == null  ||  lotacaoDTO.getSigla().isEmpty() ) {
-		 		setor.setSigla("NAO INFORMADA RH");
-		 	}else {
-		 		setor.setSigla(lotacaoDTO.getSigla());
-		 	}
-		 	
-  			setor.setCodigoRh(lotacaoDTO.getId());
-		 	setor.setNome(lotacaoDTO.getNome());
-  			setor.setStatus("A"); 	
+  		if(listaSetores.isEmpty()) {	  			
+  			setor = setorService.setarSetor(lotacaoDTO);  			
+  			lotacaoAlbanet = setorService.setarLotacaoAlbanet(lotacaoDTO);
+  			lotacaoDTO.setSetor(setor);
+  			lotacaoDTO.setLotacao(lotacaoAlbanet);
   			
-  			if (setor.getNome().contains("GAB ")) {
-  				setor.setTipoSetor(GABINETE);
-  			}else {
-  				setor.setTipoSetor(ADMINISTRATIVO);				
-  			}
-  				  			
   			log.info("-- Setor INCLUÍDO -------------------->" + setor.getNome() +" ===== "+setor.getSigla()+ " ===== "+ setor.getCodigoRh());
   			
-  	  		return setor;
+  	  		return lotacaoDTO;
 		}
   		return null;
 	 } 

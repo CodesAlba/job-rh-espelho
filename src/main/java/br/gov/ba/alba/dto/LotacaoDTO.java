@@ -2,6 +2,11 @@ package br.gov.ba.alba.dto;
 
 import java.io.Serializable;
 
+import javax.persistence.Transient;
+
+import br.gov.ba.al.albamodel.Setor;
+import br.gov.ba.al.albamodel.producao.Lotacao;
+
 public class LotacaoDTO implements Serializable{
 	
 	/**
@@ -24,6 +29,12 @@ public class LotacaoDTO implements Serializable{
 	private String[] messages;
 	
 	private String[] result;
+	
+	@Transient
+	private Setor setor;
+	
+	@Transient
+	private Lotacao lotacao;
 	
 	
 	
@@ -94,6 +105,21 @@ public class LotacaoDTO implements Serializable{
 		this.result = result;
 	}
 
+	public Setor getSetor() {
+		return setor;
+	}
+
+	public void setSetor(Setor setor) {
+		this.setor = setor;
+	}
+
+	public Lotacao getLotacao() {
+		return lotacao;
+	}
+
+	public void setLotacao(Lotacao lotacao) {
+		this.lotacao = lotacao;
+	}
 
 	
 	

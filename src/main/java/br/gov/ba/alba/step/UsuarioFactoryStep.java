@@ -57,11 +57,11 @@ public  class UsuarioFactoryStep  {
     @Bean
 	public Step setorStep(
 			@Qualifier("lotacaoDTOItemReader") ItemReader<? extends LotacaoDTO> lotacaoDTOItemReader,
-			@Qualifier("setorProcessor") ItemProcessor<LotacaoDTO, Setor> setorProcessor,
-			@Qualifier("setorItemWriter") ItemWriter<Setor> setorItemWriter) {    	
+			@Qualifier("setorProcessor") ItemProcessor<LotacaoDTO, LotacaoDTO> setorProcessor,
+			@Qualifier("setorItemWriter") ItemWriter<LotacaoDTO> setorItemWriter) {    	
             return stepBuilderFactory
             	.get("setorStep")
-                .<LotacaoDTO, Setor>chunk(1)
+                .<LotacaoDTO, LotacaoDTO>chunk(1)
                 .reader(lotacaoDTOItemReader)
                 .processor(setorProcessor)
                 .writer(setorItemWriter)
