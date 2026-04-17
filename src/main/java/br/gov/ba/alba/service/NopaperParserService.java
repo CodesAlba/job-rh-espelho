@@ -8,6 +8,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import br.gov.ba.alba.dto.ItensUsuario;
 import br.gov.ba.alba.dto.ItemsCargo;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperResquestPost;
@@ -137,6 +138,29 @@ public class NopaperParserService {
 		nopaperUserGroupDTO.setUserAccountGroups(listaUserAccountGroups);
 		
 		return nopaperUserGroupDTO;
+	}
+	public void populateNopaperUsuarioDTOFromItens(ItensUsuario itensUsuario, NopaperUsuarioDTO nopaperUsuarioDTO) {
+		if (itensUsuario != null) {
+			nopaperUsuarioDTO.setId(itensUsuario.getId());
+			nopaperUsuarioDTO.setName(itensUsuario.getName());
+			nopaperUsuarioDTO.setUserName(itensUsuario.getUserName());
+			nopaperUsuarioDTO.setDocument(itensUsuario.getDocument());
+			nopaperUsuarioDTO.setStatus(itensUsuario.getStatus());
+			nopaperUsuarioDTO.setDate(itensUsuario.getDate());
+			nopaperUsuarioDTO.setIdCard(itensUsuario.getIdCard());
+			nopaperUsuarioDTO.setDateIdCard(itensUsuario.getDateIdCard());
+			nopaperUsuarioDTO.setPhoneNumber(itensUsuario.getPhoneNumber());
+			nopaperUsuarioDTO.setRegistration(itensUsuario.getRegistration());
+			nopaperUsuarioDTO.setExternalId(itensUsuario.getExternalId());
+			nopaperUsuarioDTO.setUserAccountTypeName(itensUsuario.getUserAccountTypeName());
+			nopaperUsuarioDTO.setUserAccountTypeId(itensUsuario.getUserAccountTypeId());
+			nopaperUsuarioDTO.setEmail(itensUsuario.getEmail());
+			nopaperUsuarioDTO.setInstitutionalEmail(itensUsuario.getInstitutionalEmail());
+			nopaperUsuarioDTO.setUserStatusId(itensUsuario.getUserStatusId());
+			nopaperUsuarioDTO.setIdCardIssuer(itensUsuario.getIdCardIssuer());
+			nopaperUsuarioDTO.setPreRegistration(itensUsuario.isPreRegistration());
+			nopaperUsuarioDTO.setIntegrateLinksManually(itensUsuario.isIntegrateLinksManually());
+		}
 	}
 	
 
