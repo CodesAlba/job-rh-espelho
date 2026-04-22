@@ -341,16 +341,18 @@ public class BatchConfiguration {
 				.next(acessoUsuarioStep)				
 				.next(militarStep)	
 				
-//				.next(nopeperCargoStep)
-//				.next(nopeperGrupoStep)
-//				.next(nopeperUsuarioStep)	
+				.next(nopeperCargoStep)
+				.next(nopeperGrupoStep)
+				.next(nopeperUsuarioStep)	
 				
 				.next(catracaPessoaStep)
 				.next(catracaCredencialPessoaStep)				
-				.next(fotoUsuarioStep)				
-				.next(paperlessDepartamentoStep)
+				.next(fotoUsuarioStep)
+				
+//				.next(paperlessDepartamentoStep)
 				.next(paperlessUsuarioStep)
-				.next(paperlessUsuarioPerfilStep)				
+				.next(paperlessUsuarioPerfilStep)	
+				
 				.next(desmarcarIndicadorStep)
 
 				.next(mainLoopDecider(readRHService)).on("CONTINUE").to(servicoRhStep)

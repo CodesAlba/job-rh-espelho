@@ -99,6 +99,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		
 		Items items = nopaperRestService.getUsuarioNopaperPorCPF(usuario.getCodigo().toString(), userAlbanet.getCpf());	
 
+		// Desativação
 		if ( userAlbanet.getStatus().equals("D") ) {	
 			if (items != null && items.getId() != null) {
 			   ItensUsuario itensUsuario = nopaperRestService.getItensUsuarioNopaperById(items.getId());
@@ -111,6 +112,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 			}			
 		}
 
+		// Ativação 
 		if ( userAlbanet.getStatus().equals("A") ) {
 			nopaperUsuarioDTO = setarUsuarioNopaper(items, usuario, userAlbanet);
 			if (items != null && items.getId() != null) {
