@@ -120,8 +120,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 			}
 			nopaperUsuarioDTO.setStatus(STATUS_ENABLED);		
 			nopaperUsuarioDTO.setUserStatusId(STATUS_ID_ATIVO);
-		}		
-	
+		}
 		return nopaperUsuarioDTO;
 	}
 	
