@@ -112,7 +112,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 			}			
 		}
 
-		// Ativação 
+		// Ativação  
 		if ( userAlbanet.getStatus().equals("A") ) {
 			nopaperUsuarioDTO = setarUsuarioNopaper(items, usuario, userAlbanet);
 			if (items != null && items.getId() != null) {
